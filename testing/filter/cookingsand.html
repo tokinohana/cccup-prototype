@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dust Wind Parallax</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #0a0a0a;
+  }
+  canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1000; /* nearest parallax layer */
+    pointer-events: none;
+
+  }
+</style>
+</head>
+<body>
+<canvas id="dust"></canvas>
+
+<script>
+const canvas = document.getElementById("dust");
+const ctx = canvas.getContext("2d");
+
+let W, H;
+function resize() {
+  const scale = 0.6; // render at 60% resolution
+  W = (canvas.width = window.innerWidth * scale);
+  H = (canvas.height = window.innerHeight * scale);
+  canvas.style.width = window.innerWidth + "px";
+  canvas.style.height = window.innerHeight + "px";
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+// Global speed multiplier
+let SPEED = 10; // tweak this to make wind faster/slower
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = -10;                  // spawn just off left
+    this.y = Math.random() * H;
+    this.size = Math.random() * 2 + 1;
+    this.speed = (Math.random() * 0.8 + 0.4) * SPEED;
+    this.alpha = Math.random() * 0.5 + 0.2;
+  }
+  update() {
+    this.x += this.speed;
+    if (this.x > W + 10) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(255,255,200,${this.alpha})`; // pale dust
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+const particles = Array.from({ length: 60 }, () => new Particle());
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    p.update();
+    p.draw();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Optional: expose SPEED control via keyboard
+window.addEventListener("keydown", e => {
+  if (e.key === "+" || e.key === "=") SPEED += 0.2;
+  if (e.key === "-" && SPEED > 0.2) SPEED -= 0.2;
+  console.log("SPEED:", SPEED.toFixed(1));
+});
+</script>
+</body>
+</html>

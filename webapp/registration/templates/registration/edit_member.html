@@ -1,0 +1,848 @@
+{% extends "registration/base.html" %}
+{% block title %}Edit Anggota Tim{% endblock %}
+{% block content %}
+<style>
+    :root {
+        --cream: #ffefe0;
+        --navy: #163272;
+        --gold: #ffcb45;
+        --bronze: #c5934a;
+        --brown: #6f3529;
+        --orange: #cd4e00;
+        --charcoal: #242527;
+        --light-cream: #fff8f0;
+        --dark-navy: #0f2558;
+        --light-gold: #ffd763;
+        --light-bronze: #d4a860;
+        
+        /* Typography Scale - 1.25 ratio with 1.128rem baseline */
+        --base-font-size: 1.128rem;
+        --h1-size: 3.44rem;    /* 1.128rem × 1.25⁵ */
+        --h2-size: 2.75rem;    /* 1.128rem × 1.25⁴ */
+        --h3-size: 2.2rem;     /* 1.128rem × 1.25³ */
+        --h4-size: 1.76rem;    /* 1.128rem × 1.25² */
+        --h5-size: 1.41rem;    /* 1.128rem × 1.25¹ */
+        --h6-size: 1.128rem;   /* 1.128rem × 1.25⁰ */
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-image: url('{{ url_for('main_bp.static', filename='parallax/bgdaftar.webp') }}'); 
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+        min-height: 100vh;
+        font-size: var(--base-font-size);
+        line-height: 1.6;
+        color: var(--charcoal);
+    }
+    
+    .bigbox {
+        background: var(--cream);
+        border-radius: 20px;
+        box-shadow: 0 25px 50px rgba(36, 37, 39, 0.3);
+        padding: 40px;
+        width: 100%;
+        max-width: 1200px;
+        margin: 5vh auto;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid var(--gold);
+        animation: slideUp 0.8s ease-out;
+    }
+    
+    .bigbox::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, var(--gold), var(--orange), var(--bronze));
+    }
+    
+    .bigbox::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255, 203, 69, 0.1) 0%, transparent 70%);
+        pointer-events: none;
+    }
+    
+    .heading {
+        text-align: center;
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+        border-bottom: 3px solid var(--gold);
+        position: relative;
+        color: var(--dark-navy);
+        font-size: clamp(2.2rem, 5vw, var(--h2-size));
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        text-shadow: 1px 1px 2px rgba(22, 50, 114, 0.1);
+        line-height: 1.15;
+    }
+    
+    .heading::after {
+        content: '';
+        position: absolute;
+        bottom: -3px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: var(--orange);
+    }
+    
+    .form-floating {
+        position: relative;
+        margin-bottom: 24px;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 18px 18px 12px 18px;
+        border: 2px solid var(--bronze);
+        border-radius: 12px;
+        font-size: var(--base-font-size);
+        transition: all 0.3s ease;
+        background-color: rgba(255, 239, 224, 0.5);
+        color: var(--charcoal);
+        font-weight: 500;
+        outline: none;
+    }
+    
+    .form-control:focus {
+        border-color: var(--orange);
+        background-color: var(--cream);
+        box-shadow: 0 0 0 4px rgba(205, 78, 0, 0.15);
+        transform: translateY(-1px);
+    }
+    
+    .form-control:hover {
+        border-color: var(--orange);
+        background-color: var(--cream);
+        transform: translateY(-1px);
+    }
+    
+    .form-control::placeholder {
+        color: transparent;
+    }
+    
+    .form-floating label {
+        position: absolute;
+        top: 16px;
+        left: 18px;
+        transform: translateY(0);
+        color: var(--bronze);
+        font-size: var(--base-font-size);
+        font-weight: 600;
+        pointer-events: none;
+        transition: all 0.3s ease;
+        background: transparent;
+        padding: 0 4px;
+        z-index: 1;
+    }
+    
+    .form-control:focus + label,
+    .form-control:not(:placeholder-shown) + label,
+    .form-control[type="date"] + label {
+        top: -8px;
+        left: 14px;
+        font-size: calc(var(--base-font-size) * 0.75);
+        color: var(--orange);
+        background: var(--cream);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .form-select {
+        width: 100%;
+        padding: 14px 18px;
+        border: 2px solid var(--bronze);
+        border-radius: 12px;
+        font-size: var(--base-font-size);
+        transition: all 0.3s ease;
+        background-color: rgba(255, 239, 224, 0.5);
+        color: var(--charcoal);
+        font-weight: 500;
+        outline: none;
+        cursor: pointer;
+    }
+    
+    .form-select:focus {
+        border-color: var(--orange);
+        background-color: var(--cream);
+        box-shadow: 0 0 0 4px rgba(205, 78, 0, 0.15);
+        transform: translateY(-1px);
+    }
+    
+    .form-select:hover {
+        border-color: var(--orange);
+        background-color: var(--cream);
+        transform: translateY(-1px);
+    }
+    
+    .form-select option {
+        background: var(--cream);
+        color: var(--charcoal);
+        padding: 8px;
+    }
+    
+    .form-select option:checked {
+        background: var(--orange);
+        color: var(--cream);
+    }
+    
+    .form-control[type="file"] {
+        padding: 12px 18px 12px 18px;
+        cursor: pointer;
+    }
+    
+    .form-control[type="file"]::-webkit-file-upload-button {
+        background: linear-gradient(135deg, var(--light-gold) 0%, var(--light-bronze) 100%);
+        color: var(--dark-navy);
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-right: 12px;
+        margin-left: 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control[type="file"]::-webkit-file-upload-button:hover {
+        background: linear-gradient(135deg, var(--light-bronze) 0%, var(--light-gold) 100%);
+        transform: translateY(-1px);
+    }
+    
+    .form-control[type="date"] {
+        cursor: pointer;
+    }
+    
+    .form-control[type="date"]::-webkit-calendar-picker-indicator {
+        background: var(--orange);
+        border-radius: 4px;
+        cursor: pointer;
+        padding: 4px;
+    }
+    
+    .message {
+        background: linear-gradient(135deg, rgba(255, 203, 69, 0.15), rgba(197, 147, 74, 0.15));
+        border: 2px solid var(--gold);
+        border-radius: 12px;
+        padding: 16px;
+        margin: 24px 0;
+        color: var(--brown);
+        line-height: 1.6;
+        font-weight: 500;
+        position: relative;
+        font-size: var(--base-font-size);
+    }
+    
+    .message::before {
+        content: '💡';
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        font-size: calc(var(--base-font-size) * 1.25);
+    }
+    
+    .message {
+        padding-left: 40px;
+    }
+    
+    .message a {
+        color: var(--orange);
+        text-decoration: none;
+        font-weight: 700;
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+    
+    .message a:hover {
+        border-bottom-color: var(--orange);
+        color: var(--brown);
+    }
+    
+    .btn {
+        border: none;
+        border-radius: 12px;
+        font-size: var(--base-font-size);
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-primary {
+        background: var(--light-gold);
+        color: var(--dark-navy);
+        padding: 18px 32px;
+        border: 3px solid var(--light-bronze);
+        box-shadow: 0 8px 20px rgba(22, 50, 114, 0.2);
+    }
+    
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s ease;
+    }
+    
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(22, 50, 114, 0.3);
+        background: var(--light-bronze);
+        color: var(--dark-navy);
+    }
+    
+    .btn-primary:active {
+        transform: translateY(-1px);
+    }
+    
+    .w-100 {
+        width: 100%;
+    }
+    
+    span[style*="color:red"],
+    .error-message {
+        color: var(--orange) !important;
+        font-size: calc(var(--base-font-size) * 0.875);
+        font-weight: 600;
+        padding: 6px 12px;
+        background-color: rgba(205, 78, 0, 0.1);
+        border-radius: 6px;
+        border-left: 3px solid var(--orange);
+        display: none;
+        margin-top: 8px;
+        animation: shake 0.3s ease-in-out;
+    }
+    
+    span[style*="color:red"]:not(:empty),
+    .error-message:not(:empty) {
+        display: block;
+    }
+    
+    .select-label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--dark-navy);
+        font-weight: 700;
+        font-size: calc(var(--base-font-size) * 0.875);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    @media (max-width: 768px) {
+        .bigbox {
+            padding: 28px;
+            margin: 10px;
+        }
+        
+        .form-control,
+        .form-select {
+            padding: 16px 16px 10px 16px;
+            font-size: var(--base-font-size);
+        }
+        
+        .form-floating label {
+            left: 16px;
+            top: 14px;
+        }
+        
+        .form-control:focus + label,
+        .form-control:not(:placeholder-shown) + label,
+        .form-control[type="date"] + label,
+        .form-control[type="file"] + label {
+            left: 12px;
+            top: -8px;
+        }
+    }
+    
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    .btn:focus,
+    .form-control:focus,
+    .form-select:focus {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+    }
+    
+    .btn-primary:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+        background: var(--bronze);
+        color: var(--cream);
+    }
+    
+    .form-floating {
+        position: relative;
+    }
+    
+    .form-control.error {
+        border-color: var(--orange);
+        background-color: rgba(205, 78, 0, 0.05);
+    }
+    
+    .form-select.error {
+        border-color: var(--orange);
+        background-color: rgba(205, 78, 0, 0.05);
+    }
+    
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: var(--cream);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: var(--bronze);
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--orange);
+    }
+    
+    .form-control[name="gender"] {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23c5934a' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 12px center;
+        background-repeat: no-repeat;
+        background-size: 16px;
+        padding-right: 40px;
+    }
+    
+    .form-control[name="gender"]:focus {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23cd4e00' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    }
+    
+    .form-control[name="gender"] option {
+        background: var(--cream);
+        color: var(--charcoal);
+        padding: 8px;
+    }
+    
+    /* File input specific fixes */
+    .form-floating:has(input[type="file"]) {
+        position: relative;
+    }
+    
+    .form-floating:has(input[type="file"]) label {
+        position: absolute;
+        top: -2px;
+        left: 12px;
+        padding: 0 4px;
+        background: var(--cream);
+        color: var(--orange);
+        font-size: calc(var(--base-font-size) * 0.75);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-radius: 4px;
+        box-shadow: 0 0 0 2px var(--cream);
+        z-index: 2;
+    }
+    
+    .form-control[type="file"] {
+        padding: 12px 18px;
+        margin-top: 8px;
+    }
+    
+    /* Base alert box */
+    .alert {
+        padding: 12px 16px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+        font-size: calc(var(--base-font-size) * 0.95);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        animation: fadeIn 0.3s ease-in-out;
+    }
+    
+    /* Colors for each category */
+    .alert-error {
+        background-color: #fdeaea;
+        color: #b71c1c;
+        border: 1px solid #f5c2c0;
+    }
+    
+    .alert-success {
+        background-color: #e6f4ea;
+        color: #256029;
+        border: 1px solid #a5d6a7;
+    }
+    
+    .alert-warning {
+        background-color: #fff8e1;
+        color: #8a6d1d;
+        border: 1px solid #ffe082;
+    }
+    
+    .alert-info {
+        background-color: #e3f2fd;
+        color: #0d47a1;
+        border: 1px solid #90caf9;
+    }
+    
+    /* Close button */
+    .btn-close {
+        background: none;
+        border: none;
+        font-size: calc(var(--base-font-size) * 1.25);
+        font-weight: bold;
+        color: inherit;
+        cursor: pointer;
+        margin-left: 10px;
+        line-height: 1;
+        transition: opacity 0.2s;
+    }
+    
+    .btn-close:hover {
+        opacity: 0.6;
+    }
+    
+    /* Small fade-in effect */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .btn-secondary {
+        background: var(--light-gold);
+        color: var(--dark-navy);
+        padding: 16px 28px;
+        border: 2px solid var(--light-bronze);
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: var(--base-font-size);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 6px 18px rgba(22, 50, 114, 0.15);
+    }
+    
+    .btn-secondary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s ease;
+    }
+    
+    .btn-secondary:hover::before {
+        left: 100%;
+    }
+    
+    .btn-secondary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(22, 50, 114, 0.3);
+        background: var(--light-bronze);
+        color: var(--dark-navy);
+    }
+    
+    .btn-secondary:active {
+        transform: translateY(0);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .btn-secondary:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        background: var(--charcoal);
+        color: var(--cream);
+        box-shadow: none;
+    }
+</style>
+
+<div class="smallbox">
+  <div class="bigbox">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="mb-3">
+        {% for category, message in messages %}
+            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+        </div>
+    {% endif %}
+    {% endwith %}
+    
+    <p style="text-decoration: none; text-align: end; align-items: center; font-size: var(--h5-size);">
+      <a href="{{ url_for('registration_bp.dashboard') }}" style="text-decoration: none; color: var(--orange); font-weight: 800;">
+        <span style="font-size: var(--h4-size);">&larr;</span> Dashboard
+      </a>
+    </p>
+    
+    <h2 class="heading">Edit Anggota Tim</h2>
+    
+    <form method="POST" action="{{ url_for('registration_bp.edit_member', member_id=member.id) }}" id="edit_form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {# Track rendered keys to avoid duplication #}
+      {% set rendered_keys = [] %}
+      
+      {% for key, spec in inputs.items() %}
+        {# Skip if this key has already been rendered #}
+        {% if key not in rendered_keys %}
+          {% set _ = rendered_keys.append(key) %}
+          {% set ftype = spec.type if spec is mapping else spec %}
+          {% set flabel = spec.label if spec is mapping and spec.label else input_naming.get(key, key) %}
+          {# --- multiple choice (checkbox group) --- #}
+          {% if spec is mapping and spec.get('multiple') %}
+            <div class="form-floating" style="padding-top:0;">
+              <label class="select-label">{{ flabel }}</label>
+              <div style="gap:8px; margin-top:6px; margin-bottom:6px;">
+                {% for opt in spec.get('multiple') %}
+                  <div style="display:flex; align-items:center; margin-bottom:6px;">
+                    <input type="checkbox" id="{{ key }}_{{ loop.index }}" name="{{ key }}[]" value="{{ opt }}"
+                            class="field" style="width:auto; margin-right:8px;"
+                            {% if member_data.getlist(key)|default([]) and opt in member_data.getlist(key) %}checked{% endif %}>
+                    <label for="{{ key }}_{{ loop.index }}" style="margin:0;">{{ opt }}</label>
+                  </div>
+                {% endfor %}
+              </div>
+              <span style="color:red" id="{{ key }}Error"></span>
+            </div>
+          {# --- select dropdown --- #}
+          {% elif ftype == "select" %}
+            <div class="form-floating">
+              <select name="{{ key }}" id="{{ key }}Field" class="form-select field" required>
+                <option value="">{{ flabel }}</option>
+                {% for opt in spec.options %}
+                  <option value="{{ opt }}" {% if member_data.get(key) == opt %}selected{% endif %}>{{ opt }}</option>
+                {% endfor %}
+              </select>
+              <span style="color:red" id="{{ key }}Error"></span>
+            </div>
+          {# --- file input --- #}
+          {% elif ftype == "file" or ftype == "File" %}
+            <div class="form-floating">
+              {% if file_map.get(key) %}
+                <p style="margin-bottom:5px; font-size: var(--base-font-size);">
+                  File saat ini: 
+                  <a href="{{ file_map[key].url }}" target="_blank">{{ file_map[key].nickname }}</a>
+                </p>
+              {% endif %}
+            
+              <!-- Hidden field stores Cloudinary response (only if new file uploaded) -->
+              <input type="hidden" name="{{ key }}" id="{{ key }}Hidden" class="field">
+              
+              <button type="button" class="btn btn-secondary w-100" onclick="uploadToCloudinaryForField('{{ key }}')">
+                Ganti {{ flabel }}
+              </button>
+              <div id="{{ key }}Preview" style="margin-top: 8px; font-size: calc(var(--base-font-size) * 0.9); color: var(--dark-navy);"></div>
+            
+              <span style="color:red" id="{{ key }}Error"></span>
+            </div>
+          {# --- all other input types --- #}
+          {% else %}
+            <div class="form-floating">
+              <input name="{{ key }}" type="{{ ftype }}" id="{{ key }}Field"
+                      class="form-control field  w-100"
+                      placeholder=" "
+                      {% if ftype == "date" %} min="2007-09-27" max="2019-09-01" {% endif %}
+                      value="{{ member_data.get(key, '') }}" required>
+              <label for="{{ key }}Field">{{ flabel }}</label>
+              <span style="color:red" id="{{ key }}Error"></span>
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      
+      {% if sub %}
+        <label class="select-label">Subkategori</label>
+        <select id="subkategori" name="subkategori" class="form-select field" required>
+          <option value="">Pilih Subkategori</option>
+          {% for s in sub %}
+            <option value="{{ s }}" {% if member_data.get("subkategori") == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        <span style="color:red" id="subkategoriError"></span>
+      {% endif %}
+      
+      <div style="margin: 24px 0;">
+        <button type="button" class="btn btn-primary w-100 submitbtn" onclick="submitForm()">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://widget.cloudinary.com/v2.0/global/all.js" type="text/javascript"></script>
+<script>
+  const widgetConfig = {
+        cloudName: "{{ cloud_name }}",
+        uploadPreset: "{{ upload_preset }}",
+        multiple: false,
+        sources: ["local"],
+        maxFileSize: 10 * 1024 * 1024 // 10 MB
+    };
+    
+    function uploadToCloudinaryForField(fieldName) {
+        cloudinary.openUploadWidget(
+            widgetConfig,
+            (error, result) => {
+                if (error) {
+                    alert("Upload gagal: " + error.message);
+                    return;
+                }
+                if (result && result.event === "success") {
+                    const info = {
+                        secure_url: result.info.secure_url,
+                        original_filename: result.info.original_filename + "." + result.info.format
+                    };
+                    // Store JSON into hidden input
+                    document.getElementById(fieldName + "Hidden").value = JSON.stringify(info);
+                    // Show preview/confirmation
+                    const preview = document.getElementById(fieldName + "Preview");
+                    preview.classList.add('success');
+                    preview.innerHTML = `✔️ <a href="${info.secure_url}" target="_blank">${info.original_filename}</a>`;
+                }
+            }
+        );
+    }
+    
+    // identical JS as add_members.html
+    // just update form id and button text handling
+    function submitForm() {
+        const form = document.getElementById("edit_form");
+        const fields = Array.from(form.getElementsByClassName("field"));
+        let allValid = true;
+        let firstInvalidEl = null;
+        document.querySelectorAll('[id$="Error"]').forEach(e => { e.textContent = ""; e.style.display = "none"; });
+        const checkboxCheckedGroups = new Set();
+        
+        for (let i = 0; i < fields.length; i++) {
+            const field = fields[i];
+            const tag = field.tagName.toLowerCase();
+            const type = field.type;
+            const baseName = field.name ? field.name.replace(/\[\]$/, '') : '';
+            const errorEl = document.getElementById(baseName + "Error");
+            let hasError = false;
+            
+            if (type === "checkbox") {
+                if (!checkboxCheckedGroups.has(baseName)) {
+                    checkboxCheckedGroups.add(baseName);
+                    const group = document.getElementsByName(baseName + "[]");
+                    if (group && group.length > 0) {
+                        const anyChecked = Array.from(group).some(c => c.checked);
+                        if (!anyChecked) {
+                            if (errorEl) { errorEl.textContent = "Pilih minimal satu opsi"; errorEl.style.display = "block"; }
+                            group[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            allValid = false;
+                            hasError = true;
+                            if (!firstInvalidEl) firstInvalidEl = group[0];
+                        }
+                    }
+                }
+                continue;
+            }
+            
+            if (field.name === "email" && field.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
+                if (errorEl) { errorEl.textContent = "Tolong masukkan Email yang valid"; errorEl.style.display = "block"; }
+                field.classList.add('error');
+                hasError = true;
+                allValid = false;
+                if (!firstInvalidEl) firstInvalidEl = field;
+            }
+            else if (tag === "select") {
+                if (!field.value.trim()) {
+                    if (field.id === "subkategori") {
+                        const selErr = document.getElementById("subkategoriError");
+                        selErr.textContent = "Tolong isi subkategori";
+                        selErr.style.display = "block";
+                    } else if (errorEl) {
+                        errorEl.textContent = "Input ini harus diisi";
+                        errorEl.style.display = "block";
+                    }
+                    field.classList.add('error');
+                    hasError = true;
+                    allValid = false;
+                    if (!firstInvalidEl) firstInvalidEl = field;
+                }
+            }
+            else if ((type === "text" || type === "date" || type === "number") && !field.value.trim()) {
+                if (errorEl) { errorEl.textContent = "Input ini harus diisi"; errorEl.style.display = "block"; }
+                field.classList.add('error');
+                hasError = true;
+                allValid = false;
+                if (!firstInvalidEl) firstInvalidEl = field;
+            }
+            
+            if (!hasError) field.classList.remove('error');
+        }
+        
+        if (allValid) {
+            const submitBtn = document.querySelector('.submitbtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Menyimpan...';
+            form.submit();
+        } else if (firstInvalidEl) {
+            firstInvalidEl.focus?.();
+            firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+    
+    document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el) return;
+        const baseName = el.name ? el.name.replace(/\[\]$/, '') : '';
+        const err = document.getElementById(baseName + "Error");
+        if (err) { err.textContent = ""; err.style.display = "none"; }
+        el.classList.remove('error');
+    });
+</script>
+{% endblock %}

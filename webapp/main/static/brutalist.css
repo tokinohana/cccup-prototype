@@ -1,0 +1,493 @@
+/* TODO: Resolve all imports */
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --light: #fff;
+    --dark: #333;
+    --primary: #c0c0c0;
+    --secondary: #e6e6e6;
+    --tertiary: #555;
+    /* henko(変光) = henkō is a concept that refers to changes in perception, in our way of seeing things. */
+    --henko-shiro: #f6f4eb;
+    --henko-mizu-iro: #91c8e4;
+    --henko-ao: #749bc2;
+    --henko-kurai-ao: #4682a9;
+
+    --danger: crimson;
+
+    --transition-speed: 0.1s;
+
+    --h1-scale: 2.986rem;
+    --h2-scale: 2.488rem;
+    --h3-scale: 2.074rem;
+    --h4-scale: 1.728rem;
+    --h5-scale: 1.44rem;
+    --h6-scale: 1.2rem;
+    --p-scale: 1rem;
+    --small-scale: 0.833rem;
+    --tiny-scale: 0.694rem;
+
+    --bold-weight: 600;
+}
+
+body::-webkit-scrollbar-track {
+    /* border: 1px solid black; */
+    background-color: var(--henko-shiro);
+}
+
+body::-webkit-scrollbar {
+    width: 10px;
+    background-color: var(--henko-ao);
+}
+
+body::-webkit-scrollbar-thumb {
+    border: 1px solid black;
+    background-color: var(--henko-kurai-ao);
+}
+
+body {
+    /* TODO: I just committed something diabolical on Line 55 &
+    It still won't work as intended.
+    I will go fix it later, read the WTForms docs. */
+    font-family: "Inter", sans-serif !important;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-style: normal;
+    background-color: var(--henko-shiro);
+}
+
+.container {
+    /* background-color: var(--henko-shiro); */
+    margin: 0 15vw;
+    height: 100%;
+}
+
+p {
+    font-size: var(--p-scale);
+}
+
+h1 {
+    font-size: var(--h1-scale);
+}
+h2 {
+    font-size: var(--h2-scale);
+}
+h3 {
+    font-size: var(--h3-scale);
+}
+h4 {
+    font-size: var(--h4-scale);
+}
+h5 {
+    font-size: var(--h5-scale);
+}
+h6 {
+    font-size: var(--h6-scale);
+}
+
+@media screen and (max-width: 600px) {
+    .container {
+        margin: 0 5vw;
+    }
+}
+
+.brutalist__button {
+    display: flex;
+    border-radius: 0;
+    border: none;
+    width: 8rem;
+    transition: all var(--transition-speed) ease;
+    font-size: var(--h6-scale);
+    justify-content: center;
+    align-items: center;
+    color: var(--henko-shiro);
+    background-color: var(--henko-kurai-ao);
+}
+
+.brutalist__button:hover {
+    background-color: var(--henko-shiro);
+    border: 1px solid var(--henko-kurai-ao);
+    color: var(--henko-kurai-ao);
+    box-shadow: 4px 4px 0px 0px var(--henko-kurai-ao);
+}
+
+.brutalist__button:focus {
+    outline: thick single var(--henko-kurai-ao);
+}
+
+.brutalist__button.danger {
+    background-color: var(--danger);
+}
+.brutalist__button.danger:hover {
+    background-color: var(--henko-shiro);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    box-shadow: 4px 4px 0px 0px var(--danger);
+    animation: shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    transform: translate3d(0, 0, 0);
+    perspective: 1000px;
+}
+
+.brutalist__button.danger:focus {
+    background-color: var(--danger);
+}
+
+@keyframes shake {
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-2px, 0, 0);
+    }
+    40%,
+    60% {
+        transform: translate3d(2px, 0, 0);
+    }
+}
+
+.brutalist__popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--henko-shiro);
+    border-radius: 0;
+    border: 1px solid var(--henko-kurai-ao);
+    box-shadow: 4px 4px 0px 0px var(--henko-kurai-ao);
+    padding: 2rem;
+    z-index: 1000;
+    width: 50vh;
+}
+
+.popup__header .popup__title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.popup__close {
+    border: none;
+    padding: 0.5rem;
+    width: fit-content;
+    cursor: pointer;
+}
+
+.popup__selection {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+
+.popup__selection .button__cancel,
+.popup__selection .button__confirm {
+    height: var(--h2-scale);
+}
+.popup__selection .button__cancel {
+    margin-right: var(--small-scale);
+}
+.popup__selection .button__confirm {
+    margin-left: var(--small-scale);
+}
+
+.brutalist__popup h2 {
+    color: var(--henko-kurai-ao);
+}
+
+.brutalist__popup h6 {
+    color: var(--henko-ao);
+    margin-bottom: var(--h2-scale);
+}
+
+.brutalist__container--bordered {
+    border: 1px solid var(--henko-kurai-ao);
+}
+
+.flex {
+    display: flex;
+}
+
+.justifyContent--center {
+    justify-content: center;
+}
+.justifyContent--end {
+    justify-content: center;
+}
+.justifyContent--spaceBetween {
+    justify-content: space-between;
+}
+.justifyContent--center {
+    justify-content: center;
+}
+
+.text__mute {
+    font-weight: 100;
+}
+
+
+/* utils */
+.w-100 {
+    width: 100%;
+}
+.w-50 {
+    width: 50%;
+}
+.w-25 {
+    width: 25%;
+}
+/* Margin utilities */
+.mx-1 {
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+.mx-2 {
+    margin-left: 2rem;
+    margin-right: 2rem;
+}
+.mx-3 {
+    margin-left: 3rem;
+    margin-right: 3rem;
+}
+.mx-4 {
+    margin-left: 4rem;
+    margin-right: 4rem;
+}
+.mx-6 {
+    margin-left: 6rem;
+    margin-right: 6rem;
+}
+.mx-7 {
+    margin-left: 7rem;
+    margin-right: 7rem;
+}
+.mx-8 {
+    margin-left: 8rem;
+    margin-right: 8rem;
+}
+.mx-9 {
+    margin-left: 9rem;
+    margin-right: 9rem;
+}
+.mx-10 {
+    margin-left: 10rem;
+    margin-right: 10rem;
+}
+
+.my-1 {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+.my-2 {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+.my-3 {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+}
+.my-4 {
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+}
+.my-5 {
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+}
+.my-6 {
+    margin-top: 6rem;
+    margin-bottom: 6rem;
+}
+.my-7 {
+    margin-top: 7rem;
+    margin-bottom: 7rem;
+}
+.my-8 {
+    margin-top: 8rem;
+    margin-bottom: 8rem;
+}
+.my-9 {
+    margin-top: 9rem;
+    margin-bottom: 9rem;
+}
+.my-10 {
+    margin-top: 10rem;
+    margin-bottom: 10rem;
+}
+
+.mt-1 {
+    margin-top: 1rem;
+}
+.mt-2 {
+    margin-top: 2rem;
+}
+.mt-3 {
+    margin-top: 3rem;
+}
+.mt-4 {
+    margin-top: 4rem;
+}
+.mt-6 {
+    margin-top: 6rem;
+}
+.mt-7 {
+    margin-top: 7rem;
+}
+.mt-8 {
+    margin-top: 8rem;
+}
+.mt-9 {
+    margin-top: 9rem;
+}
+.mt-10 {
+    margin-top: 10rem;
+}
+
+.ml-1 {
+    margin-left: 1rem;
+}
+.ml-2 {
+    margin-left: 2rem;
+}
+.ml-3 {
+    margin-left: 3rem;
+}
+.ml-4 {
+    margin-left: 4rem;
+}
+.ml-5 {
+    margin-left: 5rem;
+}
+.ml-6 {
+    margin-left: 6rem;
+}
+.ml-7 {
+    margin-left: 7rem;
+}
+.ml-8 {
+    margin-left: 8rem;
+}
+.ml-9 {
+    margin-left: 9rem;
+}
+.ml-10 {
+    margin-left: 10rem;
+}
+
+.mr-1 {
+    margin-right: 1rem;
+}
+.mr-2 {
+    margin-right: 2rem;
+}
+.mr-3 {
+    margin-right: 3rem;
+}
+.mr-4 {
+    margin-right: 4rem;
+}
+.mr-6 {
+    margin-right: 6rem;
+}
+.mr-7 {
+    margin-right: 7rem;
+}
+.mr-8 {
+    margin-right: 8rem;
+}
+.mr-9 {
+    margin-right: 9rem;
+}
+.mr-10 {
+    margin-right: 10rem;
+}
+
+.mb-1 {
+    margin-bottom: 1rem;
+}
+.mb-2 {
+    margin-bottom: 2rem;
+}
+.mb-3 {
+    margin-bottom: 3rem;
+}
+.mb-4 {
+    margin-bottom: 4rem;
+}
+.mb-5 {
+    margin-bottom: 5rem;
+}
+.mb-6 {
+    margin-bottom: 6rem;
+}
+.mb-7 {
+    margin-bottom: 7rem;
+}
+.mb-8 {
+    margin-bottom: 8rem;
+}
+.mb-9 {
+    margin-bottom: 9rem;
+}
+.mb-10 {
+    margin-bottom: 10rem;
+}
+
+.hidden{
+    display: none;
+}
+
+.hollow {
+    color: var(--henko-ao);
+    /* text-align: center; */
+    -webkit-text-stroke: 2px var(--henko-kurai-ao);
+}
+
+.flashes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1em 0;
+}
+.flash-message {
+    position: relative;
+    padding: 1em 2.5em 1em 1em;
+    margin-bottom: 0.5em;
+    border-radius: 4px;
+    background: #ffeeba;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    font-size: 1em;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: opacity 0.2s;
+}
+.flash-message.success { background: #d4edda; color: #155724; border-color: #c3e6cb; }
+.flash-message.error { background: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+.flash-message.warning { background: #fff3cd; color: #856404; border-color: #ffeeba; }
+.flash-message.info { background: #d1ecf1; color: #0c5460; border-color: #bee5eb; }
+.flash-message__close {
+    position: absolute;
+    top: 0.5em;
+    right: 1em;
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    color: inherit;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.7;
+}
+.flash-message__close:hover {
+    opacity: 1;
+}

@@ -1,0 +1,240 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<style>
+    :root {
+        --henko-shiro: #f6f4eb;
+        --henko-mizu-iro: #91c8e4;
+        --henko-ao: #749bc2;
+        --henko-kurai-ao: #4682a9;
+    }
+
+    nav{
+        z-index: 999;
+    }
+    
+    body {
+        font-family: 'Arial Black', Arial, sans-serif;
+        background-color: var(--henko-shiro);
+        color: #333;
+        line-height: 1.4;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: var(--henko-shiro);
+    }
+    
+    h2 {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: var(--henko-kurai-ao);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 2rem;
+        border-bottom: 4px solid var(--henko-kurai-ao);
+        padding-bottom: 1rem;
+    }
+    
+    h4 {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: var(--henko-ao);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 2rem 0 1rem;
+        padding-left: 1rem;
+        border-left: 8px solid var(--henko-mizu-iro);
+    }
+    
+    h5 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--henko-kurai-ao);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 1.5rem 0 1rem;
+        background-color: var(--henko-mizu-iro);
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border: 2px solid var(--henko-ao);
+    }
+    
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1rem;
+        border: 3px solid var(--henko-kurai-ao);
+        box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+        background-color: white;
+    }
+    
+    .table th {
+        background-color: var(--henko-kurai-ao);
+        color: white;
+        padding: 1rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 2px solid var(--henko-ao);
+        text-align: left;
+    }
+    
+    .table td {
+        padding: 1rem;
+        font-weight: 600;
+        color: #333;
+        border: 2px solid var(--henko-ao);
+    }
+    
+    .table tbody tr:nth-child(even) {
+        background-color: var(--henko-shiro);
+    }
+    
+    .table tbody tr:nth-child(odd) {
+        background-color: white;
+    }
+    
+    .fw-bold {
+        font-weight: 900;
+    }
+    
+    .table tbody tr.fw-bold {
+        background-color: var(--henko-mizu-iro) !important;
+        border-top: 3px solid var(--henko-kurai-ao);
+        border-bottom: 3px solid var(--henko-kurai-ao);
+    }
+    
+    .table tbody tr.fw-bold td {
+        font-weight: 900;
+        color: var(--henko-kurai-ao);
+        font-size: 1.1rem;
+    }
+    
+    hr {
+        border: none;
+        height: 4px;
+        background-color: var(--henko-kurai-ao);
+        margin: 2rem 0;
+        box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+    }
+    
+    p.fw-bold {
+        font-size: 1.3rem;
+        color: var(--henko-kurai-ao);
+        background-color: var(--henko-mizu-iro);
+        display: inline-block;
+        padding: 0.8rem 1.5rem;
+        border: 3px solid var(--henko-ao);
+        margin-top: 1rem;
+        box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+    }
+    
+    /* Brutalism effect for the container */
+    .container {
+        position: relative;
+    }
+    
+    .container::before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        background-color: var(--henko-ao);
+        z-index: -1;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .container {
+            padding: 1rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+        }
+        
+        h4 {
+            font-size: 1.5rem;
+        }
+        
+        h5 {
+            font-size: 1.2rem;
+        }
+        
+        .table {
+            font-size: 0.9rem;
+        }
+        
+        .table th, .table td {
+            padding: 0.7rem;
+        }
+        
+        p.fw-bold {
+            font-size: 1.1rem;
+            padding: 0.6rem 1.2rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        h2 {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+        
+        h4 {
+            font-size: 1.2rem;
+        }
+        
+        h5 {
+            font-size: 1rem;
+            padding: 0.4rem 0.8rem;
+        }
+        
+        .table {
+            font-size: 0.8rem;
+        }
+        
+        .table th, .table td {
+            padding: 0.5rem;
+        }
+    }
+</style>
+<div class="container mt-4">
+    <h2>Registration Summary</h2>
+    {% for comp_id, jenjangs in summary.items() %}
+        <h4>{{ comp_choices[comp_id] if comp_id in comp_choices else comp_id }}</h4>
+        {% for jenjang, statuses in jenjangs.items() %}
+            <h5>Jenjang: {{ jenjang.capitalize() }}</h5>
+            <table class="table table-bordered mb-4">
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Jumlah</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for status, count in statuses.items() %}
+                        <tr>
+                            <td>{{ status.name if status.name else status }}</td>
+                            <td>{{ count }}</td>
+                        </tr>
+                    {% endfor %}
+                    <!-- Jenjang total -->
+                    <tr class="fw-bold">
+                        <td>Total Pendaftar {{ jenjang.upper() }}</td>
+                        <td>{{ summary_totals[comp_id][jenjang] }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        {% endfor %}
+        <!-- Competition total -->
+        <p class="fw-bold">Total Pendaftar: {{ summary_totals[comp_id]['_comp_total'] }}</p>
+        <hr>
+    {% endfor %}
+</div>
+{% endblock %}

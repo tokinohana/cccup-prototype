@@ -1,0 +1,25 @@
+INSERT INTO competitions (id, name, is_smp, is_sma, sop_filename, smp_status, sma_status) VALUES
+('mini-soccer', 'Mini Soccer', TRUE, TRUE, 'minsoc.pdf', 'OPEN', 'OPEN'),
+('basket-putra', 'Basket Putra', TRUE, TRUE, 'basket.pdf', 'OPEN', 'OPEN'),
+('basket-putri', 'Basket Putri', TRUE, TRUE, 'basket.pdf', 'OPEN', 'OPEN'),
+('voli-putra', 'Voli Putra', TRUE, TRUE, 'voli.pdf', 'OPEN', 'OPEN'),
+('voli-putri', 'Voli Putri', TRUE, TRUE, 'voli.pdf', 'OPEN', 'OPEN'),
+('bulu-tangkis', 'Bulu Tangkis', TRUE, TRUE, 'bultang.pdf', 'OPEN', 'OPEN'),
+('pencak-silat', 'Pencak Silat', TRUE, TRUE, 'pencaksil.pdf', 'OPEN', 'OPEN'),
+('tenis-meja', 'Tenis Meja', TRUE, TRUE, 'tenmeja.pdf', 'OPEN', 'OPEN'),
+('modern-dance', 'Modern Dance', TRUE, TRUE, 'mdance.pdf', 'OPEN', 'OPEN'),
+('band', 'Band', TRUE, TRUE, 'band.pdf', 'OPEN', 'OPEN'),
+('catur', 'Catur', TRUE, TRUE, 'catur.pdf', 'OPEN', 'OPEN'),
+('fotografi', 'Fotografi', TRUE, TRUE, 'fotgraf.pdf', 'OPEN', 'OPEN'),
+('taekwondo', 'Taekwondo', FALSE, TRUE, 'taekwondo.pdf', 'OPEN', 'OPEN'),
+('english-debate', 'English Debate', TRUE, TRUE, 'engdeb.pdf', 'OPEN', 'OPEN'),
+('short-movie', 'Short Movie', FALSE, TRUE, 'shortmov.pdf', 'OPEN', 'OPEN'),
+('wall-climbing', 'Wall Climbing', FALSE, TRUE, 'wallclimb.pdf', 'OPEN', 'OPEN'),
+('cubing', 'Cubing', TRUE, TRUE, 'cubing.pdf', 'OPEN', 'OPEN'),
+('debat', 'Debat', TRUE, TRUE, 'debat.pdf', 'OPEN', 'OPEN'),
+('cerdas-cermat', 'Cerdas Cermat', TRUE, FALSE, 'cerdascermat.pdf', 'OPEN', 'OPEN'),
+('paduan-suara', 'Padus', TRUE, FALSE, 'padus.pdf', 'OPEN', 'OPEN'),
+('digital-painting', 'Digital Painting', TRUE, FALSE, 'digitalpainting.pdf', 'OPEN', 'OPEN'),
+('karate-kyokushin', 'Karate Kyokushin', FALSE, TRUE, 'karate.pdf', 'OPEN', 'OPEN');
+
+-- put this into psql

@@ -1,0 +1,501 @@
+/* Note2self: Technically this is an extension of brutalism.css over at main_bp */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*:focus {
+    outline: 1px solid var(--henko-kurai-ao);
+}
+
+/* Main Container */
+
+.dashboard__container {
+    margin-top: 5vh;
+}
+
+.dashboard__flash-msg {
+    margin-bottom: 1rem;
+}
+.dashboard__flash-msg .alert {
+    background-color: var(--henko-mizu-iro);
+    color: var(--henko-kurai-ao);
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+}
+
+/* Dashboard Title */
+.dashboard__title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--h1-scale);
+}
+.dashboard__subtitle {
+    margin: 0.5rem 0;
+    text-align: start;
+}
+.dashboard__title h1 {
+    /* color: var(--henko-kurai-ao); */
+    font-size: var(--h1-scale);
+}
+.dashboard__subtitle h3 {
+    color: var(--henko-kurai-ao);
+}
+
+/* Form */
+.dashboard__form {
+    border: 1px solid var(--henko-kurai-ao);
+    padding: 2rem;
+    /* border-radius: 8px; */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    font-weight: bold;
+    color: var(--henko-ao);
+    margin-bottom: 0.5rem;
+}
+.form-group .required {
+    color: red;
+    margin-left: 0.25rem;
+}
+.form-control {
+    padding: 0.5rem;
+    border: 1px solid var(--henko-kurai-ao);
+    /* border-radius: 4px; */
+    background-color: var(--henko-shiro);
+    color: var(--henko-kurai-ao);
+}
+
+.error {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+.form__selection {
+    display: flex;
+    justify-content: end;
+    margin-top: 1.5rem;
+}
+
+.form__selection a,
+.form__selection input {
+    height: var(--h2-scale);
+    margin: 0 0 0 var(--h5-scale);
+}
+
+.button__delete {
+    display: flex;
+    justify-content: space-evenly;
+    width: fit-content;
+    padding: 0 var(--h6-scale);
+}
+
+.btn-submit {
+    background-color: var(--henko-mizu-iro);
+    color: var(--henko-kurai-ao);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.btn-submit:hover {
+    background-color: var(--henko-ao);
+    color: var(--light);
+}
+.btn-back {
+    background-color: var(--henko-shiro);
+    color: var(--henko-kurai-ao);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+.btn-back:hover {
+    background-color: var(--henko-ao);
+    color: var(--light);
+}
+
+/* Matches Page */
+.matches__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn--add_match,
+.btn--add_match:hover {
+    font-size: var(--p-scale);
+    height: var(--h3-scale);
+    justify-content: space-evenly;
+    text-decoration: none;
+}
+
+/* Matches Container */
+.matches__container--ongoing {
+    margin-bottom: 3rem;
+}
+
+.heading h2 {
+    font-size: 1.8rem;
+    color: var(--henko-kurai-ao);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    /* border-bottom: 2px solid var(--henko-mizu-iro); */
+    text-align: center;
+}
+
+.heading h2 {
+    font-size: 1.8rem;
+    color: var(--henko-kurai-ao);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    /* border-bottom: 2px solid var(--henko-mizu-iro); */
+    text-align: center;
+}
+
+.competition__section h3 {
+    font-size: 1.8rem;
+    color: var(--henko-kurai-ao);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--henko-mizu-iro);
+}
+
+.matches__container {
+    margin-bottom: 3rem;
+    background-color: var(--henko-shiro);
+}
+
+/* Section Heading */
+.matches__container h2 {
+    font-size: 1.8rem;
+    color: var(--henko-kurai-ao);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--henko-mizu-iro);
+}
+
+/* Grid for Match Cards */
+.matches__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+/* Individual Match Card */
+.match__card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--henko-shiro);
+    color: var(--henko-kurai-ao);
+    border: 1px solid var(--henko-ao);
+    /* border-radius: 8px; */
+    overflow: hidden;
+    transition: all var(--transition-speed) ease;
+    text-decoration: none;
+}
+
+.match__card:hover {
+    transform: translateY(-5px);
+    background-color: var(--henko-kurai-ao);
+    color: var(--henko-shiro);
+    border: 1px solid var(--henko-kurai-ao);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.match__card:hover .match__header {
+    border-bottom: 1px solid var(--henko-shiro);
+}
+
+.match__card:hover .match__info {
+    color: var(--henko-shiro);
+}
+
+.match__card:hover .match__teams {
+    border-bottom: 1px solid var(--henko-shiro);
+}
+
+.match__card:hover .match__details {
+    border: 1px solid var(--henko-shiro);
+}
+
+/* Match Header */
+.match__header {
+    border-bottom: 1px solid var(--henko-ao);
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.match__header .stage {
+    font-size: 1rem;
+    font-weight: bold;
+}
+/* Special status styling */
+.match__header .stage.played {
+    background-color: var(--henko-ao);
+    color: var(--light);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* Match Teams Section */
+.match__teams {
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem;
+    border-bottom: 1px solid var(--henko-kurai-ao);
+}
+.match__team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.team__name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.team__score {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Match Info Section */
+.match__info {
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--small-scale);
+    color: var(--henko-kurai-ao);
+}
+
+.match__details {
+    border: 1px solid var(--henko-kurai-ao);
+    padding: 0.25rem 0.15rem;
+    /* border-radius: 4px; */
+    color: var(--henko-kurai-ao);
+    background-color: var(--henko-shiro);
+    transition: all 0s !important;
+}
+
+.match__date {
+    align-self: center;
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 1024px) {
+    .container {
+        margin: 0 8vw;
+        padding: 1.5rem;
+    }
+    /* .dashboard__title h1 {
+        font-size: 1.8rem;
+    } */
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        margin: 0 5vw;
+        padding: 1rem;
+    }
+    /* .dashboard__title h1 {
+        font-size: 1.6rem;
+    } */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .matches__grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .container {
+        margin: 0 2vw;
+        padding: 1rem;
+    }
+    /* .dashboard__title h1 {
+        font-size: 1.4rem;
+    } */
+    .btn-submit,
+    .btn-back {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* Match Page Container */
+.match-container {
+    margin: 0 15vw;
+    min-height: 100vh;
+    background-color: var(--henko-shiro);
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+/* Match Title */
+.match-container h1 {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--henko-kurai-ao);
+    margin-bottom: 0.5rem;
+}
+
+.match-container h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--henko-ao);
+    margin-bottom: 1rem;
+}
+
+/* Scoreboard */
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    background-color: var(--light);
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.scoreboard__team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scoreboard__team h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.scoreboard__score {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--henko-ao);
+}
+
+.scoreboard__versus {
+    display: flex;
+    align-items: center;
+}
+
+.scoreboard__versus h2 {
+    margin: 0;
+}
+
+.status.Live {
+    width: 5rem;
+    background-color: red;
+}
+.status.Done {
+    width: 5rem;
+    background-color: green;
+}
+.status.Scheduled {
+    background-color: orange;
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 1024px) {
+    .container {
+        margin: 0 5vw;
+        padding: 1.5rem;
+    }
+    /* .dashboard__title h1 {
+        font-size: 1.8rem;
+    } */
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        margin: 0 5vw;
+        padding: 1rem;
+    }
+    /* .dashboard__title h1 {
+        font-size: 1.6rem;
+    } */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .matches__grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .container {
+        margin: 0 2vw;
+        padding: 1rem;
+    }
+    /* .dashboard__title h1 {
+        font-size: 1.4rem;
+    } */
+    .btn-submit,
+    .btn-back {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+.blur {
+    filter: blur(5px);
+    transition: filter var(--transition-speed) ease-in-out;
+}
+
+.search,
+.search__input {
+    background-color: var(--henko-shiro);
+    color: var(--henko-kurai-ao);
+    font-size: var(--h6-scale);
+    width: 100%;
+}
+
+.search {
+    border: 1px solid var(--henko-kurai-ao);
+    display: flex;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 calc(var(--h6-scale) / 2);
+}
+
+.search__icon {
+}
+
+.search__input {
+    border: none;
+    height: 100%;
+    padding: 0.5rem;
+    border-radius: 4px;
+}
+
+.search__input:focus {
+    outline: none;
+    border: none;
+    /* background-color: var(--henko-mizu-iro); */
+    color: var(--henko-kurai-ao);
+}

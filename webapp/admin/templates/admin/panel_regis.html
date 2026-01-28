@@ -1,0 +1,399 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<style>
+    :root {
+        --henko-shiro: #f6f4eb;
+        --henko-mizu-iro: #91c8e4;
+        --henko-ao: #749bc2;
+        --henko-kurai-ao: #4682a9;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Arial Black', Arial, sans-serif;
+        background-color: var(--henko-shiro);
+        color: #333;
+        line-height: 1.4;
+    }
+
+    .bigbox {
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: var(--henko-shiro);
+    }
+
+    h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--henko-kurai-ao);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--henko-kurai-ao);
+        padding-bottom: 1rem;
+    }
+
+    .alert-info {
+        background-color: var(--henko-mizu-iro);
+        color: var(--henko-kurai-ao);
+        padding: 1rem;
+        margin-bottom: 2rem;
+        border: 1px solid var(--henko-ao);
+        font-weight: bold;
+    }
+
+    .flashed-messages {
+        margin-bottom: 2rem;
+    }
+
+    .flashed-messages .message {
+        background-color: var(--henko-ao);
+        color: white;
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+        border: none;
+        font-weight: bold;
+    }
+
+    .form-inline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        padding: 2rem;
+        background-color: var(--henko-ao);
+        border: 1px solid var(--henko-kurai-ao);
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        min-width: 150px;
+    }
+
+    .form-group label {
+        font-weight: 900;
+        color: white;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+
+    .form-group select {
+        padding: 0.75rem;
+        border: 1px solid var(--henko-kurai-ao);
+        background-color: var(--henko-shiro);
+        color: var(--henko-kurai-ao);
+        font-weight: bold;
+        font-size: 1rem;
+        border-radius: 0;
+        appearance: none;
+        cursor: pointer;
+    }
+
+    .form-group select:focus {
+        outline: 3px solid var(--henko-mizu-iro);
+        outline-offset: 2px;
+    }
+
+    .form-group input {
+        padding: 0.75rem;
+        border: 1px solid var(--henko-kurai-ao);
+        background-color: var(--henko-shiro);
+        color: var(--henko-kurai-ao);
+        font-weight: bold;
+        font-size: 1rem;
+        border-radius: 0;
+    }
+
+    .form-group input:focus {
+        outline: 1px solid var(--henko-mizu-iro);
+        outline-offset: 2px;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        background-color: var(--henko-kurai-ao);
+        color: white;
+        border: none;
+        font-weight: 900;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        border-radius: 0;
+        align-self: flex-end;
+    }
+
+    .btn:hover {
+        background-color: var(--henko-mizu-iro);
+        color: var(--henko-kurai-ao);
+    }
+
+    .btn:active {
+        transform: translateY(2px);
+    }
+
+    .table-container {
+        overflow-x: auto;
+        border: 1px solid var(--henko-kurai-ao);
+        background-color: white;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+    }
+
+    .thead-dark {
+        background-color: var(--henko-kurai-ao);
+        color: white;
+    }
+
+    .thead-dark th {
+        padding: 1rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: none;
+        text-align: left;
+    }
+
+    .table-striped tbody tr:nth-child(even) {
+        background-color: var(--henko-shiro);
+    }
+
+    .table-striped tbody tr:nth-child(odd) {
+        background-color: white;
+    }
+
+    .table-bordered td,
+    .table-bordered th {
+        border: 1px solid var(--henko-ao);
+    }
+
+    .table td {
+        padding: 1rem;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .table a {
+        color: var(--henko-kurai-ao);
+        text-decoration: none;
+        font-weight: 900;
+        border-bottom: 2px solid transparent;
+        transition: border-color 0.2s ease;
+    }
+
+    .table a:hover {
+        border-bottom-color: var(--henko-mizu-iro);
+        border-bottom-width: 1px;
+    }
+
+    .status-badge {
+        padding: 0.5rem 1rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        border-radius: 0;
+    }
+
+    .status-pending {
+        background-color: #616161;
+        color: white;
+    }
+
+    .status-submitted {
+        background-color: var(--henko-ao);
+        color: white;
+    }
+
+    .status-accepted {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .status-reviewed {
+        background-color: #FF9800;
+        color: white;
+    }
+
+    .status-rejected {
+        background-color: crimson;
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .bigbox {
+            padding: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        .form-inline {
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        .form-group {
+            min-width: 100%;
+        }
+
+        .btn {
+            align-self: stretch;
+            margin-top: 1rem;
+        }
+
+        .table {
+            font-size: 0.8rem;
+        }
+
+        .table td,
+        .thead-dark th {
+            padding: 0.5rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .table-container {
+            font-size: 0.7rem;
+        }
+    }
+</style>
+
+<div class="bigbox">
+    <h1>Admin Panel Regis</h1>
+
+    <!-- Flashed messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flashed-messages">
+                {% for category, message in messages %}
+                    <div class="alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Filter + Sort Form -->
+    <form method="get" action="{{ url_for('admin_bp.regis_panel') }}" class="form-inline">
+        <div class="form-group">
+            <label for="search">Search</label>
+            <input type="text" id="search" name="search" placeholder="Search by name, school, or ID..." value="{{ request.args.get('search', '') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="lomba">Lomba</label>
+            <select id="lomba" name="lomba">
+                <option value="">All Competitions</option>
+                {% for comp in comp_choices %}
+                    <option value="{{ comp }}" {% if request.args.get('lomba') == comp %}selected{% endif %}>
+                        {{ comp.replace('-', ' ').title() }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="jenjang">Jenjang</label>
+            <select id="jenjang" name="jenjang">
+                <option value="">All Levels</option>
+                <option value="SMP" {% if request.args.get('jenjang') == 'SMP' %}selected{% endif %}>SMP</option>
+                <option value="SMA" {% if request.args.get('jenjang') == 'SMA' %}selected{% endif %}>SMA</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                <option value="">All Status</option>
+                <option value="PENDING" {% if request.args.get('status') == 'PENDING' %}selected{% endif %}>Pending</option>
+                <option value="SUBMITTED" {% if request.args.get('status') == 'SUBMITTED' %}selected{% endif %}>Submitted</option>
+                <option value="CONFIRMED" {% if request.args.get('status') == 'CONFIRMED' %}selected{% endif %}>Confirmed</option>
+                <option value="WAITLISTED" {% if request.args.get('status') == 'WAITLISTED' %}selected{% endif %}>Waitlisted</option>
+                <option value="REJECTED" {% if request.args.get('status') == 'REJECTED' %}selected{% endif %}>Rejected</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="sort">Sort By</label>
+            <select id="sort" name="sort">
+                <option value="timestamp" {% if request.args.get('sort') == 'timestamp' %}selected{% endif %}>Timestamp</option>
+                <option value="user_id" {% if request.args.get('sort') == 'user_id' %}selected{% endif %}>ID</option>
+                <option value="name" {% if request.args.get('sort') == 'name' %}selected{% endif %}>Name</option>
+                <option value="status" {% if request.args.get('sort') == 'status' %}selected{% endif %}>Status</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Filter & Sort</button>
+    </form>
+
+    <!-- Table Section -->
+    <div class="table-container">
+        <table class="table table-striped table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Time Submitted</th>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>School</th>
+                    <th>Lomba</th>
+                    <th>Jenjang</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.regis_info.time_submitted.strftime('%Y-%m-%d %H:%M') if user.regis_info.time_submitted else '-' }}</td>
+                    <td>
+                        <a href="/admin/{{ user.regis_info.competition_id }}/{{ user.regis_info.jenjang }}/{{ user.user_id }}">
+                            {{ user.user_id }}
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/admin/{{ user.regis_info.competition_id }}/{{ user.regis_info.jenjang }}/{{ user.user_id }}">
+                            {{ user.name }}
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/admin/{{ user.regis_info.competition_id }}/{{ user.regis_info.jenjang }}/{{ user.user_id }}">
+                            {{ user.regis_info.school }}
+                        </a>
+                    </td>
+                    <td>{{ user.regis_info.competition_id }}</td>
+                    <td>{{ user.regis_info.jenjang }}</td>
+                    <td>
+                        <span class="status-badge status-{{ user.regis_info.status.name.lower() }}">
+                            {{ user.regis_info.status.name.title() }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center">No registrations found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <p>Are you sure you want to DELETE this data?</p>
+    <button>Yes</button>
+    <button>No</button>
+</form>
+{% endblock %}

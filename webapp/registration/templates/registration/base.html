@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}{% endblock %} - CCCUP XL</title>
+        <link
+            rel="stylesheet"
+            href="{{url_for('main_bp.static', filename='navbar.css')}}"
+        />
+        <link
+            rel="stylesheet"
+            href="{{url_for('main_bp.static', filename='global.css')}}"
+        />
+        <link
+            href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+        />
+        <meta http-equiv="Cache-Control" content="no-store" />
+        <link rel="shortcut icon" href="{{url_for('main_bp.static', filename='icons/favicon.ico')}}" type="image/x-icon"/>
+
+        {% block head %} {% endblock %}
+    </head>
+    <body>
+        <nav>
+            <div class="nav__container">
+                <div class="nav__logo">
+                    <h3 class="font-hieroglyphics">Registration CCCUP XL</h3>
+                    <button class="nav__burger">
+                        <i class="ri-menu-3-line"></i>
+                    </button>
+                </div>
+                <div class="nav__pages">
+                    <span style="display: flex;">
+                        <div class="nav__item">
+                            <a href="{{url_for('main_bp.home')}}" class="font-readable">Home</a>
+                        </div>
+                        <div class="nav__item">
+                            <a href="{{url_for('registration_bp.dashboard')}}" class="font-readable">Dashboard</a>
+                        </div>
+                        <div class="nav__item">
+                            <a href="{{url_for('main_bp.peraturan')}}" target="_blank" class="font-readable">Peraturan</a>
+                        </div>
+                        <div class="nav__item">
+                            <a href="{{url_for('main_bp.panduan')}}" target="_blank" class="font-readable">Panduan</a>
+                        </div>  
+                        <div class="nav__item">
+                            <a href="{{url_for('main_bp.perlombaan')}}" class="font-readable">Perlombaan</a>
+                        </div>
+                    </span>
+                    <div class="nav__auth">
+                        {% if session.regis_user %}
+                        <div class="nav__item">
+                            <a href="{{url_for('registration_bp.logout')}}" class="font-hieroglyphics">Logout</a>
+                        </div>
+                        {% else %}
+                        <div class="nav__item">
+                            <a href="{{url_for('registration_bp.login')}}" class="nav__login font-hieroglyphics">Login</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+        </nav>
+        <div class="nav__container--mobile" id="mobileMenu">
+            <div class="nav__pages--mobile">
+                <div class="nav__item">
+                    <a href="{{ url_for('main_bp.home') }}" class="font-readable">
+                        <i class="ri-home-line"></i>
+                        <span>Home</span>
+                    </a>
+                </div>
+                <div class="nav__item">
+                    <a href="{{ url_for('main_bp.peraturan') }}" target="_blank" class="font-readable">
+                        <i class="ri-file-list-line"></i>
+                        <span>Peraturan</span>
+                    </a>
+                </div>
+                <div class="nav__item">
+                    <a href="{{ url_for('main_bp.panduan') }}" target="_blank" class="font-readable">
+                        <i class="ri-file-list-line"></i>
+                        <span>Panduan</span>
+                    </a>
+                </div>
+                <div class="nav__item">
+                    <a href="{{ url_for('main_bp.perlombaan') }}" class="font-readable">
+                        <i class="ri-user-add-line"></i>
+                        <span>Perlombaan</span>
+                    </a>
+                </div>
+                <div class="nav__item">
+                    {% if session.regis_user %}
+                    <a href="{{ url_for('registration_bp.logout') }}" class="nav__auth-btn font-readable">
+                        <i class="ri-logout-box-line"></i>
+                        <span>Logout</span>
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('registration_bp.login') }}" class="nav__auth-btn font-readable">
+                        <i class="ri-login-box-line"></i>
+                        <span>Login</span>
+                    </a>
+                    <a href="{{ url_for('registration_bp.daftar', competition='lomba', jenjang='jenjang') }}" class="nav__auth-btn font-readable">
+                        <i class="ri-user-add-line"></i>
+                        <span>Register</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>                
+        </div>
+
+        {% block content %} {% endblock %}
+        
+        {% block footer %} {% endblock %}
+        
+        {% block scripts %} {% endblock %}
+        <script src="{{url_for('main_bp.static', filename='js/navbar.js')}}"></script>
+        <script src="{{url_for('main_bp.static', filename='js/carousel.js')}}"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    </body>
+</html>

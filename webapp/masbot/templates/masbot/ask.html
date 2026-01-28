@@ -1,0 +1,74 @@
+{% extends "main/base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('masbot_bp.static', filename='ask.css') }}">
+<meta name="csrf-token" content="{{ csrf_token }}">
+{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header">
+        <div>Masbot - CCCUP Assistant</div>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+        {% for chat in chat_history %}
+        <div class="message {{ 'user' if chat['role'] == 'user' else 'bot' }}">
+            <div class="message-bubble">
+                <div class="message-sender">
+                    {{ 'You' if chat['role'] == 'user' else 'Masbot' }}
+                </div>
+                <div class="message-content">
+                    {{ chat['message'] }}
+                </div>
+                <div class="message-time">
+                    {{ chat['formatted_time'] }}
+                </div>                
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="chat-input-container">
+        <form id="chat-form" class="chat-form">
+            <input 
+                type="text" 
+                id="message-input" 
+                placeholder="Tanyakan sesuatu tentang CCCUP..."
+                autocomplete="off"
+                maxlength="600"
+                required
+            >
+            <span id="character-counter" style="display: flex; align-items: center; opacity: 0.7;">0/600</span>
+            <button type="submit" class="send-button" id="send-button">
+                <i class="ri-send-plane-fill"></i>
+            </button>
+        </form>
+        <button class="clear-btn" id="clear-chat">Hapus Riwayat Percakapan</button>
+    </div>
+</div>
+
+<!-- Templates -->
+<template id="message-template">
+    <div class="message {type}">
+        <div class="message-bubble">
+            <div class="message-sender">{{sender}}</div>
+            <div class="message-content"></div>
+            <div class="message-time"></div>
+        </div>
+    </div>
+</template>
+
+<template id="typing-template">
+    <div class="typing-indicator">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+    </div>
+</template>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('masbot_bp.static', filename='js/ask.js') }}"></script>
+{% endblock %}

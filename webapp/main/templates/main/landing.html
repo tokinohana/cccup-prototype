@@ -1,0 +1,212 @@
+{% extends "main/base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('main_bp.static', filename='landing.css') }}">
+<style>
+    #dust {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    @media (max-width: 768px) {
+        .parallax { 
+          background-image: url('{{ url_for('main_bp.static', filename='parallax/freeze.webp') }}'); 
+          background-size: cover;
+          background-repeat: no-repeat;
+          background-attachment: fixed; /* optional, for a little depth */
+          background-position: center center;
+        }
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem; /* space between logo and text */
+      flex-wrap: wrap; /* makes it stack nicely on smaller screens */
+    }
+
+    .hero-logo {
+      width: 20em;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+
+    .hero-content p {
+      font-size: 1.5rem;
+      line-height: 1.8;
+      max-width: 600px;
+      text-align: justify;
+    }
+
+    .highlight {
+      color: #c5934a; /* golden tone for emphasis */
+      font-weight: bold;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 2rem 1rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero-content {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .hero-content p {
+        font-size: 1.1rem;
+      }
+    }
+
+</style>
+{% endblock %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="parallax" id="parallax">
+  <div class="parallax__layer" data-rellax-speed="2" style="background-image: url('{{ url_for('main_bp.static', filename='parallax/parallax0.webp') }}')"></div>
+  <div class="parallax__layer" data-rellax-speed="10" style="background-image: url('{{ url_for('main_bp.static', filename='parallax/parallax7.webp') }}')"></div>
+  <div class="parallax__layer" data-rellax-speed="16" style="background-image: url('{{ url_for('main_bp.static', filename='parallax/parallax6.webp') }}')"></div>
+  <div class="parallax__layer title__layer" data-rellax-speed="-35" style="transform: scale(40%); background-size: contain; background-image: url('{{ url_for('main_bp.static', filename='parallax/title.webp') }}')"></div>
+  <div class="parallax__layer" data-rellax-speed="20" style="background-image: url('{{ url_for('main_bp.static', filename='parallax/parallax5.webp') }}')"></div>
+  <div class="parallax__layer" data-rellax-speed="26" style="background-image: url('{{ url_for('main_bp.static', filename='parallax/parallax4.webp') }}')"></div>
+  <div class="parallax__layer" data-rellax-speed="32" style="background-image: url('{{ url_for('main_bp.static', filename='parallax/parallax3.webp') }}')"></div>
+  <div class="parallax__layer" data-rellax-speed="38" style="background-image: url('{{ url_for('main_bp.static', filename='parallax/parallax2.webp') }}')"></div>
+  <div class="parallax__layer" data-rellax-speed="45" style="background-image: url('{{ url_for('main_bp.static', filename='parallax/parallax1.webp') }}')"></div>
+  <div class="parallax__layer" data-rellax-speed="50">
+      <canvas id="dust"></canvas>
+  </div>
+</div>
+
+<div class="parallax__container" data-rellax-speed="52" style="padding: 5% 0; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+  <section class="hero">
+    <h1 class="landing__heading font-hieroglyphics">Canisius College Cup XL</h1>
+    <div class="hero-content" style="max-width: 80%; display: flex; align-items: center; justify-content: center;">
+        <img src="{{ url_for('main_bp.static', filename='icons/logo.webp') }}" class="hero-logo" alt="" style="filter: brightness(0) invert(0.35) sepia(100%) saturate(5000%) hue-rotate(10deg) brightness(300%) contrast(100%);">
+        <p class="landing__subheading font-readable">Canisius College CUP XL tahun 2025 menghadirkan sebuah konsep yang unik dan menonjol dengan mengusung tema utama <span class="highlight">"A Beautiful Thing Is Never Perfect"</span>. Mengangkat keagungan peradaban Mesir kuno, acara ini dirancang dengan sentuhan estetika khas gurun, piramida, hieroglif, serta arsitektur dan simbol-simbol budaya Mesir yang ikonik. Tema ini tidak hanya menjadi latar visual, tetapi juga membentuk keseluruhan atmosfer acara, menghadirkan pengalaman yang megah, misterius, dan penuh petualangan bagi seluruh peserta dan pengunjung.</p>
+    </div>
+  </section>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/gh/dixonandmoe/rellax@master/rellax.min.js"></script>
+<script>
+let rellax, rellax2;
+
+function initParallax() {
+    if (rellax) rellax.destroy();
+    if (rellax2) rellax2.destroy();
+
+    if (window.innerWidth < 768) {
+        return; // disable parallax on mobile
+    }
+
+    rellax = new Rellax('.parallax__layer');
+    rellax2 = new Rellax('.parallax__container');
+}
+
+window.addEventListener('load', initParallax);
+window.addEventListener('resize', initParallax);
+</script>
+
+<script>
+    const canvas = document.getElementById("dust");
+    const ctx = canvas.getContext("2d");
+    
+    let W, H;
+    let running = false;
+    let particles = [];
+    let SPEED = 50;
+    const MAX_PARTICLES = 60;
+    const SCALE = 0.8; // resolution scale for performance
+    
+    function resizeDust() {
+      W = canvas.width = window.innerWidth * SCALE;
+      H = canvas.height = window.innerHeight * SCALE;
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+    }
+    
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = -10;
+        this.y = Math.random() * H;
+        this.size = Math.random() * 2 + 1;
+        this.speed = (Math.random() * 0.8 + 0.4) * SPEED;
+        this.alpha = Math.random() * 0.5 + 0.2;
+      }
+      update() {
+        this.x += this.speed;
+        if (this.x > W + 10) this.reset();
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255,255,200,${this.alpha})`;
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    
+    function initDust() {
+      particles = Array.from({ length: MAX_PARTICLES }, () => new Particle());
+    }
+    
+    function animateDust() {
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateDust);
+    }
+    
+    function toggleDust() {
+      if (window.innerWidth < 768) {
+        running = false;
+        ctx.clearRect(0, 0, W, H);
+        return;
+      }
+      resizeDust();
+      initDust();
+      if (!running) {
+        running = true;
+        animateDust();
+      }
+    }
+    
+    window.addEventListener("resize", toggleDust);
+    window.addEventListener("load", toggleDust);
+
+    if (window.innerWidth <= 768) {
+        // Disable parallax library
+        if (rellax) rellax.destroy?.();
+
+        // Remove dust canvas
+        const dustCanvas = document.getElementById("dust-canvas");
+        if (dustCanvas) dustCanvas.remove();
+    }
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "main/base.html" %}
+{% block title %} Pendaftaran Ditutup | CC CUP 2024 {% endblock %}
+{% block head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('main_bp.static', filename='perlombaan.css') }}"
+/>
+<style>
+  .closed-wrapper {
+    text-align: center;
+    margin: 80px auto;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border: 1px solid rgba(197, 147, 74, 0.3);
+    max-width: 700px;
+  }
+
+  .closed-title {
+    font-size: 2.5rem;
+    color: var(--dark-blue);
+    margin-bottom: 20px;
+  }
+
+  .closed-message {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+
+  .closed-message strong {
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  .closed-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="closed-wrapper">
+    <div class="closed-icon">🚫</div>
+    <h1 class="closed-title font-hieroglyphics">Pendaftaran Ditutup</h1>
+    <p class="closed-message font-readable">
+      Mohon maaf, <strong>pendaftaran perlombaan CC CUP 2024 telah resmi ditutup</strong>.  
+      Terima kasih atas antusiasme dan partisipasi dari semua peserta!
+    </p>
+  </div>
+</div>
+{% endblock %}

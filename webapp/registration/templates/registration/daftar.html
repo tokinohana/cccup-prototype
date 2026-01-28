@@ -1,0 +1,115 @@
+{% extends "registration/base.html" %}
+
+{% block title %}
+Pendaftaran {{ competition.replace("-", " ") | upper }} - {{ jenjang | upper }}
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('registration_bp.static', filename='global.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="smallbox">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="mb-3">
+        {% for category, message in messages %}
+            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+        </div>
+    {% endif %}
+    {% endwith %}
+    <div class="heading">
+        <h1>{{ competition.replace("-", " ") | upper }}</h1>
+        <h2>Jenjang {{ jenjang | upper }}</h2>
+    </div>
+
+    <form method="POST" action="{{ url_for('registration_bp.daftar', competition=competition, jenjang=jenjang) }}" id="daftar_form">
+        {{ form.hidden_tag() }}
+
+        {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <!-- Email Field -->
+        <div class="mb-3">
+            <label for="emailField" class="form-label">Email yang dapat dihubungi</label>
+            {{ form.email(class_="form-control", id="emailField", placeholder="contoh@email.com") }}
+            {% for e in form.email.errors %}
+                <div class="invalid-feedback d-block">{{ e }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Password Field -->
+        <div class="mb-3">
+            <label for="passwordField" class="form-label">Kata Sandi Akun</label>
+            {{ form.password(class_="form-control", id="passwordField", placeholder="Masukkan kata sandi") }}
+            <div class="password-toggle" style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
+                <input type="checkbox" onclick="showPassword()" id="showPasswordCheck">
+                <label for="showPasswordCheck" style="margin: 0; cursor: pointer;">Tampilkan Kata Sandi</label>
+            </div>
+            {% for e in form.password.errors %}
+                <div class="invalid-feedback d-block">{{ e }}</div>
+            {% endfor %}
+            <div class="message mt-1">
+                Peserta dimohon membuat kata sandi untuk akun CC CUP. <b>Kata sandi tidak harus berupa kata sandi email.</b>
+            </div>
+        </div>
+
+        <!-- Team Name Field -->
+        <div class="mb-3">
+            <label for="timField" class="form-label">Nama Tim atau Nama Penanggung Jawab</label>
+            {{ form.tim(class_="form-control", id="timField", placeholder="Masukkan nama tim") }}
+            {% for e in form.tim.errors %}
+                <div class="invalid-feedback d-block">{{ e }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- School Field -->
+        <div class="mb-3">
+            <label for="sekolahField" class="form-label">Sekolah</label>
+            {{ form.sekolah(class_="form-control", id="sekolahField", placeholder="Nama sekolah") }}
+            {% for e in form.sekolah.errors %}
+                <div class="invalid-feedback d-block">{{ e }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Phone Field -->
+        <div class="mb-3">
+            <label for="phoneField" class="form-label">Telepon</label>
+            {{ form.phone(class_="form-control", id="phoneField", placeholder="62xxxxxxxxxx") }}
+            {% for e in form.phone.errors %}
+                <div class="invalid-feedback d-block">{{ e }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Terms -->
+        <div class="terms-text my-3">
+            Catatan: Data pada halaman ini <b style="color: maroon;">tidak bisa diubah</b> setelah mendaftar.
+        </div>
+
+        <div class="terms-text my-3">
+            Dengan menekan tombol <b>Daftar</b>, Anda telah menyetujui seluruh
+            <a href="{{ url_for('main_bp.peraturan') }}" target="_blank">Peraturan Umum Canisius College Cup</a>.
+        </div>
+
+        <!-- Submit -->
+        {{ form.submit(class_="btn btn-primary w-100 py-2") }}
+    </form>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showPassword() {
+    const pw = document.getElementById("passwordField");
+    pw.type = (pw.type === "password") ? "text" : "password";
+}
+</script>
+{% endblock %}

@@ -1,0 +1,1026 @@
+{% extends "registration/base.html" %}
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --cream: #ffefe0;
+        --navy: #163272;
+        --gold: #ffcb45;
+        --bronze: #c5934a;
+        --brown: #6f3529;
+        --orange: #cd4e00;
+        --charcoal: #242527;
+        --light-cream: #fff8f0;
+        --dark-navy: #0f2558;
+        --light-gold: #ffd763;
+        --light-bronze: #d4a860;
+        
+        /* Typography Scale - 1.25 ratio with 1.128rem baseline */
+        --base-font-size: 1.128rem;
+        --h1-size: 3.44rem;    /* 1.128rem × 1.25⁵ */
+        --h2-size: 2.75rem;    /* 1.128rem × 1.25⁴ */
+        --h3-size: 2.2rem;     /* 1.128rem × 1.25³ */
+        --h4-size: 1.76rem;    /* 1.128rem × 1.25² */
+        --h5-size: 1.41rem;    /* 1.128rem × 1.25¹ */
+        --h6-size: 1.128rem;   /* 1.128rem × 1.25⁰ */
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-image: url('{{ url_for('main_bp.static', filename='parallax/bgdaftar.webp') }}'); 
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+        min-height: 100vh;
+        color: var(--charcoal);
+        line-height: 1.6;
+        font-size: var(--base-font-size);
+    }
+    
+    .bigbox {
+        background: var(--cream);
+        border-radius: 20px;
+        box-shadow: 0 25px 50px rgba(36, 37, 39, 0.3);
+        padding: 40px;
+        max-width: 1200px;
+        margin: 5vh auto;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid var(--gold);
+        animation: slideUp 0.8s ease-out;
+    }
+    
+    .bigbox::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, var(--gold), var(--orange), var(--bronze));
+    }
+    
+    .bigbox::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255, 203, 69, 0.1) 0%, transparent 70%);
+        pointer-events: none;
+    }
+    
+    /* Typography Hierarchy */
+    .heading {
+        text-align: center;
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+        border-bottom: 3px solid var(--gold);
+        position: relative;
+        color: var(--dark-navy);
+        font-size: clamp(2.2rem, 5vw, var(--h1-size));
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        text-shadow: 1px 1px 2px rgba(22, 50, 114, 0.1);
+        line-height: 1.1;
+    }
+    
+    .heading::after {
+        content: '';
+        position: absolute;
+        bottom: -3px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: var(--orange);
+    }
+    
+    section h3 {
+        color: var(--dark-navy);
+        font-size: clamp(1.6rem, 4vw, var(--h3-size));
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 8px;
+        line-height: 1.2;
+    }
+    
+    .member-info h4 {
+        color: var(--dark-navy);
+        font-size: clamp(1.4rem, 3.5vw, var(--h4-size));
+        margin-bottom: 12px;
+        border-bottom: 2px solid var(--bronze);
+        padding-bottom: 8px;
+        line-height: 1.25;
+    }
+    
+    /* Message Styles */
+    .message {
+        background: linear-gradient(135deg, rgba(255, 203, 69, 0.15), rgba(197, 147, 74, 0.15));
+        border: 2px solid var(--gold);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 24px;
+        color: var(--brown);
+        line-height: 1.6;
+        font-weight: 500;
+        position: relative;
+        font-size: var(--base-font-size);
+    }
+    
+    .message::before {
+        content: '📋';
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        font-size: 1.41rem;
+    }
+    
+    .message {
+        padding-left: 50px;
+    }
+    
+    .message.info {
+        background: rgba(0, 190, 253, 0.267);
+        border-color: var(--navy);
+    }
+    
+    .message.info::before {
+        content: 'ℹ️';
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        font-size: 1.41rem;
+    }
+    
+    .message a {
+        color: var(--orange);
+        text-decoration: none;
+        font-weight: 700;
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+    
+    .message a:hover {
+        border-bottom-color: var(--orange);
+        color: var(--brown);
+    }
+    
+    .desc {
+        font-size: var(--h5-size);
+        color: var(--dark-navy);
+        font-weight: 600;
+        text-align: center;
+        padding: 16px;
+        background-color: rgba(22, 50, 114, 0.05);
+        border-radius: 10px;
+        border: 2px solid var(--bronze);
+        margin-bottom: 20px;
+        line-height: 1.3;
+    }
+    
+    /* Section Styles */
+    section {
+        background: rgba(255, 239, 224, 0.7);
+        border: 2px solid var(--bronze);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 32px;
+        position: relative;
+    }
+    
+    /* Field Styles */
+    .field {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 16px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 8px;
+        border-left: 4px solid var(--bronze);
+    }
+    
+    .field-label {
+        font-weight: 700;
+        color: var(--dark-navy);
+        min-width: 225px;
+        font-size: var(--h6-size);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .field-data-fixed {
+        color: var(--charcoal);
+        font-weight: 500;
+        margin: 0;
+        flex: 1;
+        font-size: var(--base-font-size);
+    }
+    
+    /* Form Controls */
+    .form-control {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid var(--bronze);
+        border-radius: 8px;
+        font-size: var(--base-font-size);
+        transition: all 0.3s ease;
+        background-color: rgba(255, 239, 224, 0.5);
+        color: var(--charcoal);
+        font-weight: 500;
+        margin-top: 8px;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: var(--orange);
+        background-color: var(--cream);
+        box-shadow: 0 0 0 3px rgba(205, 78, 0, 0.15);
+    }
+    
+    /* Button Styles */
+    .btn {
+        border: none;
+        border-radius: 10px;
+        font-size: var(--h6-size);
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+        background: var(--light-gold);
+        color: var(--dark-navy);
+        padding: 14px 20px;
+        border: 2px solid var(--light-bronze);
+        box-shadow: 0 4px 12px rgba(22, 50, 114, 0.2);
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+        height: 100%;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(22, 50, 114, 0.3);
+        background: var(--light-bronze);
+        color: var(--dark-navy);
+    }
+    
+    a.btn {
+        color: var(--dark-navy) !important;
+        text-decoration: none;
+    }
+
+    .btn.w-100 {
+        width: 100%;
+        padding: 18px 20px;
+        font-size: var(--h5-size);
+        margin: 12px 0;
+    }
+
+    .btn.full-width {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: calc(var(--base-font-size) * 1.1);
+    }
+
+    
+    /* Container Styles */
+    .container {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 24px;
+        background-color: rgba(22, 50, 114, 0.05);
+        padding: 16px;
+        border-radius: 10px;
+        border: 1px solid var(--bronze);
+    }
+    
+    .col {
+        flex: 1;
+        font-weight: 600;
+        color: var(--dark-navy);
+        text-align: center;
+        font-size: var(--base-font-size);
+    }
+    
+    .center {
+        text-align: center;
+    }
+    
+    /* Member Info Styles */
+    .member-info {
+        background: rgba(255, 255, 255, 0.8);
+        border: 2px solid var(--gold);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        position: relative;
+    }
+    
+    .member-info p {
+        color: var(--charcoal);
+        margin-bottom: 10px;
+        font-weight: 500;
+        font-size: var(--base-font-size);
+    }
+    
+    .member-info a {
+        color: var(--orange);
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+    .member-info a:hover {
+        text-decoration: underline;
+    }
+    
+    .buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--bronze);
+    }
+    
+    /* List Group Styles */
+    .list-group {
+        list-style: none;
+        margin-bottom: 24px;
+    }
+    
+    .list-group-item {
+        background: rgba(255, 255, 255, 0.6);
+        border: 2px solid var(--bronze);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .list-group-item strong {
+        color: var(--dark-navy);
+        font-weight: 700;
+        margin-right: 12px;
+        font-size: var(--base-font-size);
+    }
+    
+    .list-group-item a {
+        color: var(--orange);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: var(--base-font-size);
+    }
+    
+    .list-group-item a:hover {
+        text-decoration: underline;
+    }
+    
+    .inline {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .h-100 {
+        height: 100%;
+    }
+    
+    /* Modal Styling */
+    #submitCheck {
+        display: none;
+        background: var(--cream);
+        padding: 40px;
+        text-align: center;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        width: 70vw;
+        max-width: 600px;
+        border-radius: 20px;
+        border: 3px solid var(--gold);
+        box-shadow: 0 25px 50px rgba(36, 37, 39, 0.5);
+    }
+    
+    #submitCheck::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--gold), var(--orange), var(--bronze));
+    }
+    
+    #submitCheck p {
+        color: var(--dark-navy);
+        font-size: var(--h5-size);
+        font-weight: 700;
+        margin-bottom: 24px;
+        line-height: 1.3;
+    }
+    
+    #submitCheck .btn {
+        width: 45%;
+        margin: 0 2.5%;
+    }
+    
+    /* Error Messages */
+    span[style*="color:red"] {
+        color: var(--orange) !important;
+        font-weight: 600;
+        background-color: rgba(205, 78, 0, 0.1);
+        padding: 8px 12px;
+        border-radius: 6px;
+        border-left: 3px solid var(--orange);
+        display: block;
+        margin-top: 12px;
+        font-size: var(--base-font-size);
+    }
+    
+    /* Checkbox Styling */
+    input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--orange);
+        cursor: pointer;
+        margin-right: 10px;
+    }
+    
+    /* File Input Styling */
+    input[type="file"] {
+        display: none;
+    }
+    
+    /* Status-specific styling */
+    .status-pending {
+        color: var(--orange);
+    }
+    
+    .status-submitted {
+        color: var(--brown);
+    }
+    
+    .status-approved {
+        color: var(--dark-navy);
+    }
+    
+    /* alerts */
+    .custom-alert {
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        font-size: var(--base-font-size);
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: slideDown 0.4s ease-out;
+    }
+    
+    .custom-alert h6 {
+        margin-bottom: 0;
+        font-size: var(--h5-size);
+        line-height: 1.3;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .custom-alert .btn-close {
+        margin-left: auto;
+    }
+    
+    /* Optional: more distinct category colors */
+    .alert-success {
+        background: #e6f9f0;
+        border: 1px solid #29b765;
+        color: #1e7d4d;
+    }
+    
+    .alert-error, .alert-danger {
+        background: #fdeaea;
+        border: 1px solid #e74c3c;
+        color: #b71c1c;
+    }
+    
+    .alert-warning {
+        background: #fff8e6;
+        border: 1px solid #f4c542;
+        color: #946200;
+    }
+    
+    .alert-info {
+        background: #eaf6fd;
+        border: 1px solid #3498db;
+        color: #155a8a;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .bigbox {
+            padding: 20px;
+            margin: 10px;
+        }
+        
+        .field {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .field-label {
+            min-width: auto;
+            margin-bottom: 8px;
+        }
+        
+        .container {
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .buttons {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .list-group-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .inline {
+            width: 100%;
+            justify-content: space-between;
+        }
+        
+        #submitCheck {
+            width: 90vw;
+            padding: 24px;
+        }
+    }
+    
+    /* Animation */
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    /* Focus states for accessibility */
+    .btn:focus,
+    .form-control:focus {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+    }
+    
+    /* Loading state for buttons */
+    .btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+        background: var(--bronze);
+        color: var(--cream);
+    }
+</style>
+
+<div class="smallbox">
+    <div class="bigbox">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="position-fixed top-3 end-3" style="z-index: 1080; max-width: 100%;">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'error' else category }} custom-alert alert-dismissible fade show mb-2" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <h1 class="heading">Hi {{ user_data.name }}!</h1>
+        
+        {% if comp == "mini-soccer"%}
+        <div style="margin-bottom: 3vh;">
+            <div class="position-fixed top-3 end-3" style="z-index: 1080; max-width: 100%;">
+                <div class="alert alert-info custom-alert alert-dismissible fade show mb-2" role="alert">
+                    <h6>
+                        Informasi: perlombaan mini soccer mengalami perubahan. <u>Jumlah anggota tim menjadi 14 orang maksimal</u>.
+                    </h6>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="message">
+            <p>Semua informasi pendaftaran dapat dilihat di Halaman <b>Panduan</b>. (<a href="{{ url_for('main_bp.panduan') }}" target="_blank">Buka Halaman Panduan Pendaftaran</a>)</p>
+            <p>
+                Jika ada pertanyaan terkait pendaftaran CC CUP, silakan hubungi admin sesuai jenjang:
+            <ul style="margin-left: 32px;">
+                <b>SMP:</b>
+                <li style="margin-left: 32px;">
+                    Carlo <a href="https://api.whatsapp.com/send/?phone=6282123788279" target="_blank">+62 821-2378-8279</a>
+                </li>
+                <li style="margin-left: 32px;">
+                    Jose <a href="https://api.whatsapp.com/send/?phone=6282299008379" target="_blank">+62 822-9900-8379</a>
+                </li>
+                
+                <b>SMA:</b>
+                <li style="margin-left: 32px;">
+                    Adrian <a href="https://api.whatsapp.com/send/?phone=628971581717" target="_blank">+62 897-1581-717</a>
+                </li>
+                <li style="margin-left: 32px;">
+                    Aji <a href="https://api.whatsapp.com/send/?phone=6282124509770" target="_blank">+62 821-2450-9770</a>
+                </li>
+            </ul>
+            </p>
+        </div>
+        
+        <p class="desc">Registration Status: 
+            <b class="status-{{ regis_info.status.name|lower }}">
+                {{ status_map.get(regis_info.status.name, regis_info.status.name.capitalize()) }}
+            </b>
+        </p>
+        
+        {% if regis_info.status.name == "PENDINGTF" %}
+        <p class="desc">Mohon melakukan transfer uang WO & upload bukti pembayarannya</p>
+        {% endif %}
+        
+        {% if regis_info.status.name == "PENDING" %}
+        <div style="margin: 24px 0;">
+            <button type="button" onclick="openCheck()" class="btn w-100">
+                🚀 TEKAN TOMBOL INI APABILA SEMUA BERKAS PENDAFTARAN DAN DATA PESERTA SUDAH LENGKAP DAN BENAR!
+            </button>
+            <div id="submitCheck" style="display:none;">
+                <form id="submitForm" action="{{ url_for('registration_bp.submit') }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div style="height: 5vh"></div>
+                    <p><b>PASTIKAN SEMUA DATA SUDAH DI INPUT DENGAN BENAR!</b></p><br>
+                    <div style="display:flex;">
+                        <button type="button" class="btn" style="width: 45%;" onclick="actuallySubmit()">Sudah</button>
+                        <div style="width: 10%;"></div>
+                        <button type="button" class="btn" style="width: 45%;" onclick="closeCheck()">Kembali</button>
+                    </div>
+                    <div style="height: 5vh"></div>
+                </form>
+            </div>
+        </div>
+        {% elif regis_info.status.name == "SUBMITTED" %}
+        <div style="margin: 24px 0;">
+            <form action="{{ url_for('registration_bp.unsubmit') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn w-100">BATALKAN PENDAFTARAN (Tekan jika ingin mengubah data)</button>
+            </form>
+        </div>
+        {% elif regis_info.status.name == "REVIEWED" %}
+        <div style="margin: 24px 0;">
+            <form action="{{ url_for('registration_bp.unsubmit') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn w-100">REVISI PENDAFTARAN (Tekan untuk merevisi data)</button>
+            </form>
+        </div>
+        {% endif %}
+        
+        <section id="fixed-info">
+            <h3>Informasi Pendaftaran</h3>
+            <div class="field">
+                <label class="field-label">Cabang Perlombaan</label>
+                <p class="field-data-fixed">{{ competition_name }}</p>
+            </div>
+            <div class="field">
+                <label class="field-label">Jenjang</label>
+                <p class="field-data-fixed" style="text-transform: uppercase;">{{ user_data.regis_info.jenjang }}</p>
+            </div>
+            <div class="field">
+                <label class="field-label">Sekolah</label>
+                <p class="field-data-fixed">{{ user_data.regis_info.school }}</p>
+            </div>
+            <div class="field">
+                <label class="field-label">Nama Tim</label>
+                <p class="field-data-fixed">{{ user_data.regis_info.teamname }}</p>
+            </div>
+            <div class="field">
+                <label class="field-label">Email</label>
+                <p class="field-data-fixed">{{ user_data.email }}</p>
+            </div>
+            <div class="field">
+                <label class="field-label">Nomor Telepon</label>
+                <p class="field-data-fixed">{{ user_data.phone }}</p>
+            </div>
+            <div class="field">
+                <label class="field-label">Nomor Rekening</label>
+                <p class="field-data-fixed">{{ user_data.regis_info.rekening or "–" }}</p>
+            </div>        
+        </section>
+        
+        {% if regis_info.status.name == "PENDINGTF" %}
+        <section id="rekening-info">
+            <h3>Nomor Rekening</h3>
+            <p style="color: var(--dark-navy); margin-bottom: 12px;">Masukkan <b>nomor rekening</b> serta nama bank yang akan digunakan untuk pengembalian <b>UANG WO</b>.</p>
+
+            <p style="color: var(--dark-navy);">Contoh:</p>
+            <p style="color: var(--dark-navy);"><b>0123456789</b></p>
+            <p style="color: var(--dark-navy); margin-bottom: 20px;"><b>BCA</b></p>
+            <form action="{{ url_for('registration_bp.update_rekening') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="rekening">Nomor Rekening</label>
+                <input 
+                type="text" 
+                name="rekening" 
+                class="form-control" 
+                value="{{ regis_info.rekening or '' }}"
+                style="margin-bottom: 16px;"
+                placeholder="Nomor Rekening"
+                {% if regis_info.status != RegisStatus.PENDINGTF %}disabled{% endif %}
+                required
+                >
+                <label for="rekening">Nama Bank</label>
+                <input 
+                type="text" 
+                name="bank" 
+                class="form-control" 
+                value="{{ regis_info.bank or '' }}"
+                style="margin-bottom: 16px;"
+                placeholder="Nama Bank"
+                {% if regis_info.status != RegisStatus.PENDINGTF %}disabled{% endif %}
+                required
+                >
+                {% if regis_info.status.name == 'PENDINGTF' %}
+                <button type="submit" class="btn">Simpan</button>
+                {% endif %}
+            </form>
+        </section>
+        {% endif %}
+        
+        <section id="members">
+            <h3>Mohon Isi Data Peserta!</h3>
+            <div class="container">
+                <p class="col center">Min: {{ min_members }} Max: {{ max_members }}</p>
+                <p class="col center">Jumlah Saat Ini: {{ user_data.members|length }}</p>
+            </div>
+        
+            {% for entry in members_data %}
+                {% set member = entry.member %}
+                {% set extra = entry.extra %}
+                <div class="member-info">
+                    <h4><b>{{ member.name }}</b></h4>
+                    <p>Email: {{ member.email }}</p>
+                    <p>Phone: {{ member.phone }}</p>
+                    <p>Tanggal Lahir: {{ member.birth.strftime('%d-%m-%Y') if member.birth else '–' }}</p>
+                    <p>Jenis Kelamin: {{ member.gender }}</p>
+                    <p>Kelas: {{ member.grade }}</p>
+                    <p>NISN: {{ member.nisn }}</p>
+                    {% if member.subkategori %}
+                        <p>Subkategori: {{ member.subkategori }}</p>
+                    {% endif %}
+                    {# Show dynamic extra info #}
+                    {% for key, val in extra.items() %}
+                        {% if key != 'subkategori' %}
+                            <p>{{ database_naming.get(key, key|capitalize) }}: {{ val or '–' }}</p>
+                        {% endif %}
+                    {% endfor %}
+                    {# Show cleaned member files #}
+                    {% for f in entry.files %}
+                        <p>
+                            {{ database_naming.get(f.file_type, f.file_type)|capitalize }}:
+                            <a href="{{ f.url }}" target="_blank">{{ f.nickname }}</a>
+                        </p>
+                    {% endfor %}
+                    {% if regis_info.status.name == 'PENDING' %}
+                    <div class="buttons">
+                        <a class="btn" href="{{ url_for('registration_bp.edit_member', member_id=member.id) }}">Edit Peserta</a>
+                        <form method="POST" action="{{ url_for('registration_bp.delete_member', member_id=member.id) }}" style="display: inline;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus anggota ini?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn">Hapus Peserta</button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+            {% endfor %}     
+            
+            {% if regis_info.status.name == 'PENDING' and regis_info.members|length < max_members %}
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="{{ url_for('registration_bp.add_member') }}" class="btn full-width">Tambah Peserta</a>
+            </div>
+            {% endif %}
+        </section>
+        
+        <section id="files">
+            <h3>Berkas Pendaftaran</h3>
+            <ul class="list-group">
+                {% for file_type, label in regis_files.items() %}
+                    {# ✅ Only render bukti_pembayaran if status == PENDINGTF #}
+                    {% if file_type != "bukti_pembayaran" or user_data.regis_info.status == RegisStatus.PENDINGTF %}
+                        <li class="list-group-item inline">
+                            <div class="inline" style="margin-left: 0; margin-right: auto;">
+                                <strong>{{ label }}:</strong>
+                                {% set f = regis_file_objects.get(file_type) %}
+                                {% if f %}
+                                    {% set is_pdf = f.url.endswith(".pdf") %}
+                                    {% set display_name = f.nickname[:21] + '...' if f.nickname|length > 21 else f.nickname %}
+                                    {% if is_pdf %}
+                                        <a href="https://docs.google.com/viewer?url={{ f.url | urlencode }}&embedded=true" 
+                                            target="_blank" class="w-100" title="{{ f.nickname }}">{{ display_name }}</a>
+                                    {% else %}
+                                        <a href="{{ f.url }}" target="_blank" class="w-100" title="{{ f.nickname }}">{{ display_name }}</a>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="w-100">Belum diupload.</span>
+                                {% endif %}
+                            </div>
+        
+                            {% if regis_info.status.name in ['PENDING', 'PENDINGTF'] %}
+                            <div class="inline" style="margin-left: auto; margin-right: 0;">
+                                <form action="{{ url_for('registration_bp.upload_file', file_type=file_type) }}"
+                                    method="post" id="{{ file_type }}Form">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <!-- Cloudinary upload result goes here -->
+                                    <input type="hidden" name="{{ file_type }}" id="{{ file_type }}Hidden">
+                                    <button class="btn btn-primary h-100" type="button" onclick="uploadToCloudinary('{{ file_type }}')">
+                                        Unggah
+                                    </button>
+                                </form>
+                                {% set uploaded = regis_file_objects.get(file_type) %}
+                                {% if uploaded %}
+                                <!-- Show cancel button only if a file exists -->
+                                <form action="{{ url_for('registration_bp.delete_file', file_type=file_type) }}" method="POST" style="display:inline;">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-danger h-100" style="padding: 0.5rem;"><i class="ri-delete-bin-2-line" style="color: maroon; font-size: 1.5em;"></i></button>
+                                </form>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </li>
+                        <li style="margin-bottom: 16px; list-style: none;">
+                            {% if file_type == "kartu_pelajar" %}
+                                Template: <a href="https://www.canva.com/design/DAGwZW2lw34/bsu6fGfwCuTirhF-tsnW9Q/edit?utm_content=DAGwZW2lw34&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank">Kartu Pelajar</a>
+                            {% elif file_type == "selfie" %}
+                                Template: <a href="https://www.canva.com/design/DAGwZCobPqk/vOOEsdzqrCCHhGAPO7nGag/edit?utm_content=DAGwZCobPqk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank">Selfie dengan Kartu Pelajar</a>
+                            {% elif file_type == "pernyataan" %}
+                                Template: <a href="https://docs.google.com/document/d/1RFIbRLuP-YtbNRYaPZSKhgKYOo68laES_mt9SmjSFJg/edit?tab=t.0" target="_blank">Surat Pernyataan</a>
+                            {% elif file_type == "izin_sekolah" %}
+                                Template: <a href="https://docs.google.com/document/d/1LeecprpdVojwfjTtHrj5nqauHqm3rloIEeKX3pck0qw/edit?tab=t.0" target="_blank">Izin Sekolah</a>
+                            {% elif file_type == "surat_keterangan" %}
+                                Template: <a href="https://docs.google.com/document/d/1RudfejWM1E7-Ee4AyaRzbkrDotkF_irnKfRtscuxbaE/edit?tab=t.0" target="_blank">Surat Keterangan Siswa</a>
+                            {% endif %}
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+            <div class="message info">
+                <p>Surat keterangan yang menyatakan diri sebagai siswa, dibubuhi tanda tangan kepala sekolah. <storng>Hanya diisi sebagai pengganti kartu pelajar</storng></p>
+            </div>
+            <div class="message">
+                <p>Format surat pernyataan dan izin sekolah dapat dilihat di halaman <a href="{{ url_for('main_bp.panduan') }}" target="_blank">Panduan</a></p>
+            </div>
+        </section>
+        
+        {% if team_inputs %}
+        <section id="other_info">
+            <h3>Informasi</h3>
+            <form action="{{ url_for('registration_bp.add_info') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">  
+                <ul class="list-group">
+                    {% for input, spec in team_inputs.items() %}
+                        <li class="list-group-item">
+                            <strong>{{ database_naming.get(input, input) }}</strong>
+                            {% if spec.multiple %}
+                                {% for v in spec.multiple %}
+                                <div style="display:flex; margin-left: 5px; margin-bottom: 8px;">
+                                    <input type="checkbox" name="{{input}}[]" value="{{v}}"
+                                        {% if regis_info.status.name != 'PENDING' %}disabled{% endif %}
+                                        {% if (',' + v + ',') in (',' ~ other_info_dict.get(input, '') ~ ',') %}
+                                            checked
+                                        {% endif %}
+                                    >
+                                    <p style="margin-left: 8px;">{{ v }}</p>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    name="{{ input }}"
+                                    value="{{ other_info_data.get(input, '') }}"
+                                    {% if regis_info.status != RegisStatus.PENDING %}disabled{% endif %}>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+                {% if regis_info.status == RegisStatus.PENDING %}
+                <button type="submit" class="btn">Simpan</button>
+                {% endif %}
+            </form>
+        </section>
+        {% endif %}
+    </div>
+</div>
+<script src="https://widget.cloudinary.com/v2.0/global/all.js" type="text/javascript"></script>
+<script>
+    function openFile(name) {
+        document.getElementById(name).click();
+    }
+    
+    function submitForm(name) {
+        const form = document.getElementById(name + "Form");
+        if (!form) return;
+    
+        // Show a warning if the upload takes too long
+        const warningTimer = setTimeout(() => {
+            const container = document.createElement("div");
+            container.className = "alert alert-warning alert-dismissible fade show";
+            container.role = "alert";
+            container.innerHTML = `
+                ⚠️ Upload sedang memakan waktu lama. 
+                Jika gagal, coba gunakan file yang lebih kecil 
+                atau koneksi internet yang lebih cepat.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            // insert at the top of the .bigbox
+            document.querySelector(".bigbox").prepend(container);
+        }, 25000); // 25s before Heroku timeout
+    
+        // When form finishes submitting, cancel the timer
+        form.addEventListener("submit", () => clearTimeout(warningTimer), { once: true });
+    
+        form.submit();
+    }
+    
+    function openCheck() {
+        document.getElementById("submitCheck").style.display = "block";
+    }
+    
+    function closeCheck() {
+        document.getElementById("submitCheck").style.display = "none";
+    }
+    
+    function actuallySubmit() {
+        document.getElementById("submitForm").submit();
+    }
+    
+    const widgetConfig = {
+        cloudName: "{{ cloud_name }}",
+        uploadPreset: "{{ upload_preset }}",
+        multiple: false,
+        sources: ["local"],
+        maxFileSize: 10 * 1024 * 1024 // 10 MB
+    };
+    
+    function uploadToCloudinary(fileType) {
+        cloudinary.openUploadWidget(
+            widgetConfig,
+            (error, result) => {
+                if (error) {
+                    console.error("Cloudinary error:", error);
+                    // Try different fields because not all errors have `message`
+                    const msg = error.message || error.statusText || error.status || JSON.stringify(error);
+                    alert("Upload gagal: " + msg);
+                    return;
+                }
+                if (result && result.event === "success") {
+                    const info = {
+                        secure_url: result.info.secure_url,
+                        original_filename: result.info.original_filename + "." + result.info.format
+                    };
+                    document.getElementById(fileType + "Hidden").value = JSON.stringify(info);
+                    document.getElementById(fileType + "Form").submit();
+                } else if (result && result.event === "abort") {
+                    alert("Upload dibatalkan oleh pengguna atau koneksi terputus.");
+                } else if (result && result.event === "error") {
+                    console.error("Cloudinary result error:", result);
+                    alert("Upload gagal: " + (result.info?.error?.message || "Terjadi error."));
+                }
+            }
+        );
+    }
+    
+    document.getElementById("submitForm")?.addEventListener("submit", function (e) {
+        console.log("Submit form triggered");
+    });
+</script>
+{% endblock %}

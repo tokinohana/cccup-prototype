@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}{% endblock %} - CCCUP XL</title>
+        <link
+            rel="stylesheet"
+            href="{{url_for('main_bp.static', filename='navbar.css')}}"
+        />
+        <link
+            rel="stylesheet"
+            href="{{url_for('main_bp.static', filename='global.css')}}"
+        />
+        <link
+            href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+        />
+        <link rel="shortcut icon" href="{{url_for('main_bp.static', filename='icons/favicon.ico')}}" type="image/x-icon"/>
+        {% block head %} {% endblock %}
+    </head>
+    <body>
+        <style>
+            /* Center the whole warning block */
+            .flash-container {
+                max-width: 600px;
+                width: 90%;
+                padding: 20px;
+                border-radius: 8px;
+                text-align: center;
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                animation: fadeInDown 0.6s ease-out;
+            }
+
+            /* Base alert style */
+            .alert {
+                padding: 15px 20px;
+                margin: 10px 0;
+                border-radius: 6px;
+                font-size: 1.1rem;
+                font-weight: 500;
+                color: #fff;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+
+            /* Categories (Bootstrap-like) */
+            .flash-container {
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+}
+
+    /* Base alert */
+    .alert {
+        padding: 15px 20px;
+        margin: 10px 0;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #fff;
+    }
+
+    /* Colors */
+    .alert-success {
+        background-color: #28a745;
+    }
+
+    .alert-info {
+        background-color: #17a2b8;
+    }
+
+    .alert-warning {
+        background-color: #ffc107;
+        color: #212529; /* dark text */
+    }
+
+    .alert-error {
+        background-color: #dc3545;
+    }
+
+    /* Add subtle entry animation */
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+        <nav>
+            <div class="nav__container">
+                <div class="nav__logo">
+                    <h3 class="font-hieroglyphics">CCCUP XL</h3>
+                    <button class="nav__burger">
+                        <i class="ri-menu-3-line"></i>
+                    </button>
+                </div>
+                <div class="nav__pages">
+                    <span style="display: flex;">
+                        <div class="nav__item">
+                            <a href="{{url_for('main_bp.home')}}" class="font-readable">Home</a>
+                        </div>
+                        <!-- <div class="nav__item">
+                            <a href="{{url_for('main_bp.about')}}" class="font-readable">About</a>
+                        </div> -->
+                        <div class="nav__item">
+                            <a href="{{url_for('main_bp.peraturan')}}" class="font-readable">
+                                <span>Peraturan</span>
+                            </a>
+                        </div>
+                        <!-- <div class="nav__item">
+                            <a href="{{ url_for('main_bp.panduan') }}" class="font-readable">
+                                <span>Panduan</span>
+                            </a>
+                        </div> -->
+                        <div class="nav__item">
+                            <a href="{{url_for('main_bp.perlombaan')}}" class="font-readable">Perlombaan</a>
+                        </div>
+                        <div class="nav__item">
+                            <a href="{{url_for('matches_bp.home')}}" class="font-readable">Matches</a>
+                        </div>
+                        <!-- <div class="nav__item">
+                            <a href="{{url_for('main_bp.merchandise')}}" class="font-readable">Merch</a>
+                        </div> -->
+                    </span>
+                    <div class="nav__auth">
+                        <div class="nav__item">
+                            <a href="{{url_for('registration_bp.login')}}" class="font-hieroglyphics">Sign In</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div class="nav__container--mobile" id="mobileMenu">
+            <div class="nav__pages--mobile">
+                <div class="nav__item">
+                    <a href="{{url_for('main_bp.home')}}" class="font-readable">
+                        <i class="ri-home-line"></i>
+                        <span>Home</span>
+                    </a>
+                </div>
+                <!-- <div class="nav__item">
+                    <a href="{{url_for('main_bp.about')}}" class="font-readable">
+                        <i class="ri-information-line"></i>
+                        <span>About</span>
+                    </a>
+                </div> -->
+                <div class="nav__item">
+                    <a href="{{url_for('main_bp.peraturan')}}" class="font-readable">
+                        <i class="ri-file-list-line"></i>
+                        <span>Peraturan</span>
+                    </a>
+                </div>
+                <!-- <div class="nav__item">
+                    <a href="{{ url_for('main_bp.panduan') }}" class="font-readable">
+                        <i class="ri-file-list-line"></i>
+                        <span>Panduan</span>
+                    </a>
+                </div> -->
+                <div class="nav__item">
+                    <a href="{{url_for('main_bp.perlombaan')}}" class="font-readable">
+                        <i class="ri-user-add-line"></i>
+                        <span>Perlombaan</span>
+                    </a>
+                </div>
+                <div class="nav__item">
+                    <a href="{{url_for('matches_bp.home')}}" class="font-readable">
+                        <i class="ri-calendar-line"></i>
+                        <span>Matches</span>
+                    </a>
+                </div>
+                <!-- TODO: Merchandise addition -->
+                <!-- <div class="nav__item">
+                    <a href="{{url_for('main_bp.merchandise')}}" class="font-readable">
+                        <i class="ri-shopping-bag-line"></i>
+                        <span>Merch</span>
+                    </a>
+                </div> -->
+
+                <div class="nav__item">
+                    <a href="{{url_for('registration_bp.login')}}" class="font-readable">
+                        <i class="ri-login-box-line"></i>
+                        <span>Sign In</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div style="display: flex; justify-content: center; align-items: center; position: absolute; width: 100%; top: 15vh; z-index: 1001;">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+        </div>
+        
+        {% block content %} {% endblock %}
+        
+        {% block footer %} {% endblock %}
+        
+        {% block scripts %} {% endblock %}
+        <script src="{{url_for('main_bp.static', filename='js/navbar.js')}}"></script>
+        <script src="{{url_for('main_bp.static', filename='js/carousel.js')}}"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    </body>
+</html>

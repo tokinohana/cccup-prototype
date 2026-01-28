@@ -1,0 +1,380 @@
+{% extends "main/base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block head %}
+<style>
+    /* Updated CSS variables to new sandstone palette */
+:root {
+    --light: #ffefe0;
+    --dark: #6f3529;
+    --primary: #c5934a;
+    --secondary: #ffcb45;
+    --tertiary: #6f3529;
+
+    /* Additional theme colors */
+    --sand-light: #f4e4c1;
+    --sand-medium: #e6d3a3;
+    --shadow-light: rgba(111, 53, 41, 0.1);
+    --shadow-medium: rgba(111, 53, 41, 0.2);
+    --shadow-dark: rgba(111, 53, 41, 0.3);
+}
+
+@font-face {
+    font-family: 'MythologyOfEgypt';
+    src: url('https://komatsuben.github.io/tenkai/fonts/Mythology%20Of%20Egypt.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'VespasianTimes';
+    src: url('https://komatsuben.github.io/tenkai/fonts/VESPASIAN_TIMES.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Assign roles */
+.font-hieroglyphics {
+    font-family: 'MythologyOfEgypt', sans-serif;
+}
+
+.font-readable {
+    font-family: 'VespasianTimes', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "VespasianTimes", serif;
+    background: linear-gradient(135deg, var(--light) 0%, var(--sand-light) 100%);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* Updated section background with warm gradient and pyramid silhouette pattern */
+.gallery-section {
+    width: 100%;
+    padding: 80px 0;
+    /* Pyramid silhouette pattern at top */
+    background: linear-gradient(45deg, transparent 40%, var(--primary) 41%, var(--primary) 42%, transparent 43%),
+    linear-gradient(-45deg, transparent 40%, var(--primary) 41%, var(--primary) 42%, transparent 43%),
+    /* Warm gradient background */
+    linear-gradient(135deg, var(--light) 0%, var(--primary) 100%);
+    background-size: 60px 30px, 60px 30px, 100% 100%;
+    background-position: 0 0, 30px 0, 0 0;
+    background-repeat: repeat-x, repeat-x, no-repeat;
+    position: relative;
+}
+
+/* Reduced opacity of texture overlay for subtlety */
+.gallery-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 25% 25%, var(--shadow-light) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, var(--shadow-light) 1px, transparent 1px);
+    background-size: 20px 20px, 30px 30px;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.gallery-title {
+    font-family: "MythologyOfEgypt", serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 60px;
+    color: var(--dark);
+    text-shadow: 2px 2px 4px var(--shadow-light);
+    position: relative;
+}
+
+.gallery-title::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+    border-radius: 2px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Added sandstone texture, engraved borders, and inner shadow for carved stone effect */
+.competition-card {
+    background: var(--light);
+    border-radius: 15px;
+    overflow: hidden;
+    /* Engraved-style border with inner shadow */
+    border: 2px solid var(--primary);
+    box-shadow: 0 8px 25px var(--shadow-light), inset 0 2px 4px var(--shadow-light), inset 0 -1px 2px
+    rgba(255, 255, 255, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+/* Added subtle sandstone texture overlay at 12% opacity */
+.competition-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 20% 30%, var(--primary) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, var(--primary) 0.5px, transparent 0.5px),
+    radial-gradient(circle at 40% 80%, var(--primary) 0.8px, transparent 0.8px);
+    background-size: 15px 15px, 25px 25px, 35px 35px;
+    opacity: 0.12;
+    pointer-events: none;
+    border-radius: 13px;
+}
+
+.competition-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px var(--shadow-medium), inset 0 3px 6px var(--shadow-light), inset 0 -2px 4px
+    rgba(255, 255, 255, 0.4);
+}
+
+.card-image {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.competition-card:hover .card-image img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 25px;
+    background: var(--light);
+    position: relative;
+}
+
+.card-content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+/* Added Egyptian watermark behind year numbers using pseudo-element */
+.card-year {
+    font-family: "MythologyOfEgypt", serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 2px var(--shadow-light);
+    position: relative;
+    z-index: 2;
+}
+
+.card-year::before {
+    content: attr(data-watermark);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    color: var(--primary);
+    opacity: 0.06;
+    z-index: -1;
+    font-family: serif;
+}
+
+.card-caption {
+    font-size: 1rem;
+    color: var(--dark);
+    font-weight: 400;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    }
+
+    .gallery-title {
+    font-size: 3rem;
+    }
+
+    .container {
+    padding: 0 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-section {
+    padding: 60px 0;
+    }
+
+    .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    }
+
+    .gallery-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    }
+
+    .card-content {
+    padding: 20px;
+    }
+
+    .card-year {
+    font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-title {
+    font-size: 2rem;
+    }
+
+    .card-image {
+    height: 180px;
+    }
+
+    .card-content {
+    padding: 15px;
+    }
+
+    .card-year {
+    font-size: 1.3rem;
+    }
+
+    .card-caption {
+    font-size: 0.9rem;
+    }
+
+    /* Adjusted watermark size for mobile */
+    .card-year::before {
+    font-size: 3rem;
+    }
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="description" style="padding: 15vh 0;">
+    <div class="container">
+        <h2 class="gallery-title">Informasi Umum</h2>
+        <p style="font-size: 1.8em; font-weight: 600;">Canisius College Cup XL adalah sebuah kompetisi yang diadakan oleh Kolese Kanisius. Kompetisi ini dirancang untuk mengajak siswa dari seluruh JABODETABEK untuk berkompetisi dalam berbagai bidang akademik dan non-akademik.</p>
+    </div>
+</section>
+
+<section class="gallery-section">
+    <div class="container">
+        <h2 class="gallery-title">Dokumentasi</h2>
+        <div class="gallery-grid">
+            <div class="competition-card">
+                <div class="card-image">
+                    <img src="https://via.placeholder.com/400x250" alt="CCCUP 2023">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-year" data-watermark="𓊪">
+                        MMXXIII</h3>
+                    <p class="card-caption">CCCUP 2023 – Desert Storm</p>
+                </div>
+            </div>
+
+            <div class="competition-card">
+                <div class="card-image">
+                    <img src="https://via.placeholder.com/400x250" alt="CCCUP 2022">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-year" data-watermark="𓂀">
+                        MMXXII</h3>
+                    <p class="card-caption">CCCUP 2022 – The Comeback</p>
+                </div>
+            </div>
+
+            <div class="competition-card">
+                <div class="card-image">
+                    <img src="https://via.placeholder.com/400x250" alt="CCCUP 2021">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-year" data-watermark="𓉴">
+                        MMXXI</h3>
+                    <p class="card-caption">CCCUP 2021 – Rising Sands</p>
+                </div>
+            </div>
+
+            <div class="competition-card">
+                <div class="card-image">
+                    <img src="https://via.placeholder.com/400x250" alt="CCCUP 2020">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-year" data-watermark="𓊪">
+                        MMXX</h3>
+                    <p class="card-caption">CCCUP 2020 – Pyramid Power</p>
+                </div>
+            </div>
+
+            <div class="competition-card">
+                <div class="card-image">
+                    <img src="https://via.placeholder.com/400x250" alt="CCCUP 2019">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-year" data-watermark="𓂀">
+                        MMXIX</h3>
+                    <p class="card-caption">CCCUP 2019 – Golden Horizon</p>
+                </div>
+            </div>
+
+            <div class="competition-card">
+                <div class="card-image">
+                    <img src="https://via.placeholder.com/400x250" alt="CCCUP 2018">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-year" data-watermark="𓉴">
+                        MMXVIII</h3>
+                    <p class="card-caption">CCCUP 2018 – Ancient Glory</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

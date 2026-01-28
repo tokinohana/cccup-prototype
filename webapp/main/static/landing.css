@@ -1,0 +1,62 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+}
+
+.parallax {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.parallax__layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    will-change: transform;
+    pointer-events: none;
+}
+
+.parallax__container {
+    position: relative;
+    z-index: 999;
+    text-align: center;
+    color: white;
+    background-color: #040106;
+}
+
+@media (max-width: 768px) {
+    .parallax__layer { 
+      display: none; 
+    }
+    #dust-canvas {
+      display: none; /* hide particle canvas */
+    }
+  }
+
+@media (max-width: 1230px) {
+    .title__layer {
+        transform: scale(60%) !important;
+    }
+}
+
+@media (max-width: 800px) {
+    .title__layer {
+        transform: scale(80%) !important;
+    }
+}
+
+.title__layer {
+    will-change: transform;
+    transition: transform 0.1s linear;
+}

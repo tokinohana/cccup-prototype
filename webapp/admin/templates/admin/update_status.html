@@ -1,0 +1,339 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<style>
+    :root {
+        --henko-shiro: #f6f4eb;
+        --henko-mizu-iro: #91c8e4;
+        --henko-ao: #749bc2;
+        --henko-kurai-ao: #4682a9;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Arial Black', Arial, sans-serif;
+        background-color: var(--henko-shiro);
+        color: #333;
+        line-height: 1.4;
+    }
+
+    .bigbox {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: var(--henko-shiro);
+    }
+
+    /* Breadcrumb Styles */
+    .breadcrumb {
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background-color: var(--henko-ao);
+        border: 1px solid var(--henko-kurai-ao);
+    }
+
+    .breadcrumb-link {
+        color: white;
+        text-decoration: none;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+    }
+
+    .breadcrumb-link:hover {
+        color: var(--henko-mizu-iro);
+    }
+
+    .breadcrumb-separator {
+        color: white;
+        margin: 0 1rem;
+        font-weight: 900;
+    }
+
+    .breadcrumb-current {
+        color: var(--henko-mizu-iro);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+    }
+
+    h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--henko-kurai-ao);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--henko-kurai-ao);
+        padding-bottom: 1rem;
+    }
+
+    .alert-info {
+        background-color: var(--henko-mizu-iro);
+        color: var(--henko-kurai-ao);
+        padding: 1rem;
+        margin-bottom: 2rem;
+        border: 1px solid var(--henko-ao);
+        font-weight: bold;
+    }
+
+    .user-details {
+        background-color: white;
+        border: 1px solid var(--henko-ao);
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .user-details p {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .user-details strong {
+        font-weight: 900;
+        color: var(--henko-kurai-ao);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        min-width: 150px;
+        margin-right: 1rem;
+    }
+
+    .current-status {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        border-radius: 0;
+        margin-left: 1rem;
+    }
+
+    .status-pending {
+        background-color: var(--henko-mizu-iro);
+        color: var(--henko-kurai-ao);
+    }
+
+    .status-submitted {
+        background-color: var(--henko-ao);
+        color: white;
+    }
+
+    .status-reviewed {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .status-confirmed {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .status-waitlisted {
+        background-color: #FF9800;
+        color: white;
+    }
+
+    .status-rejected {
+        background-color: #F44336;
+        color: white;
+    }
+
+    .form-group {
+        margin-bottom: 2rem;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 900;
+        color: var(--henko-kurai-ao);
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid var(--henko-kurai-ao);
+        background-color: white;
+        color: var(--henko-kurai-ao);
+        font-weight: 600;
+        font-size: 1.1rem;
+        border-radius: 0;
+        appearance: none;
+        cursor: pointer;
+    }
+
+    .form-control:focus {
+        outline: 1px solid var(--henko-mizu-iro);
+        outline-offset: 2px;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        background-color: var(--henko-kurai-ao);
+        color: white;
+        border: none;
+        font-weight: 900;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        border-radius: 0;
+        margin-right: 1rem;
+        margin-bottom: 1rem;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn:hover {
+        background-color: var(--henko-mizu-iro);
+        color: var(--henko-kurai-ao);
+    }
+
+    .btn-primary {
+        background-color: var(--henko-kurai-ao);
+    }
+
+    .btn-primary:hover {
+        background-color: var(--henko-mizu-iro);
+        color: var(--henko-kurai-ao);
+    }
+
+    .btn-secondary {
+        background-color: var(--henko-ao);
+    }
+
+    .btn-secondary:hover {
+        background-color: var(--henko-mizu-iro);
+        color: var(--henko-kurai-ao);
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .status-preview {
+        background-color: var(--henko-shiro);
+        border: 1px solid var(--henko-ao);
+        padding: 1rem;
+        margin-top: 1rem;
+        display: none;
+    }
+
+    .status-preview.show {
+        display: block;
+    }
+
+    .status-preview-label {
+        font-weight: 900;
+        color: var(--henko-kurai-ao);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .bigbox {
+            padding: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        .user-details {
+            padding: 1rem;
+        }
+
+        .user-details p {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .user-details strong {
+            min-width: auto;
+            margin-right: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .current-status {
+            margin-left: 0;
+            margin-top: 0.5rem;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn {
+            margin-right: 0;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            padding: 0.75rem;
+        }
+
+        .breadcrumb-separator {
+            margin: 0 0.5rem;
+        }
+    }
+</style>
+
+<div class="container mt-4 bigbox">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="alert alert-info">
+                {% for category, message in messages %}
+                    <div class="{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <h1>Update Status</h1>
+    <div class="user-details">
+        <p><strong>User ID:</strong> {{ user_id }}</p>
+        <p><strong>Name:</strong> {{ name }}</p>
+        <p><strong>School:</strong> {{ school }}</p>
+        <p><strong>Competition:</strong> {{ competition }}</p>
+        <p><strong>Jenjang:</strong> {{ jenjang }}</p>
+        <p><strong>Email:</strong> {{ email }}</p>
+        <p><strong>Current Status:</strong> {{ current_status }}</p>
+    </div>
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group">
+            <label for="status">Status</label>
+            <select name="status" id="status" class="form-control">
+                {% for status in RegisStatus %}
+                    <option value="{{ status.name }}" 
+                            {% if current_status == status.value %}selected{% endif %}>
+                        {{ status.value }}
+                    </option>
+                {% endfor %}
+            </select>            
+        </div>
+
+        <div class="form-group">
+            <a href="{{ url_for('admin_bp.admin_panel_regis_details', lomba=competition, jenjang=jenjang, id=user_id) }}" class="btn btn-secondary">Back</a>
+            <button type="submit" class="btn btn-primary">Update Status</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

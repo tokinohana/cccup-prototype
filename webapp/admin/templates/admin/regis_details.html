@@ -1,0 +1,617 @@
+{% extends "admin/base.html" %}
+{% block title %}Edit Registration - Admin Panel{% endblock %}
+{% block content %}
+<style>
+    :root {
+        --henko-shiro: #f6f4eb;
+        --henko-mizu-iro: #91c8e4;
+        --henko-ao: #749bc2;
+        --henko-kurai-ao: #4682a9;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Arial Black', Arial, sans-serif;
+        background-color: var(--henko-shiro);
+        color: #333;
+        line-height: 1.4;
+    }
+
+    .bigbox {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: var(--henko-shiro);
+    }
+
+    /* Breadcrumb Styles */
+    .breadcrumb {
+        justify-content: start;
+        position: static;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background-color: var(--henko-ao);
+        border: 1px solid var(--henko-kurai-ao);
+    }
+
+    .breadcrumb-link {
+        color: white;
+        text-decoration: none;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+    }
+
+    .breadcrumb-link:hover {
+        color: var(--henko-mizu-iro);
+    }
+
+    .breadcrumb-separator {
+        color: white;
+        margin: 0 1rem;
+        font-weight: 900;
+    }
+
+    .breadcrumb-current {
+        color: var(--henko-mizu-iro);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+    }
+
+    h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--henko-kurai-ao);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--henko-kurai-ao);
+        padding-bottom: 1rem;
+    }
+
+    h4 {
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: var(--henko-kurai-ao);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1.5rem;
+    }
+
+    .alert-info {
+        background-color: var(--henko-mizu-iro);
+        color: var(--henko-kurai-ao);
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--henko-ao);
+        font-weight: bold;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        background-color: var(--henko-kurai-ao);
+        color: white;
+        border: none;
+        font-weight: 900;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        border-radius: 0;
+        margin-bottom: 1rem;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+    .btn:hover {
+        background-color: var(--henko-mizu-iro);
+        color: var(--henko-kurai-ao);
+    }
+
+    .btn a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .btn.col {
+        width: 100%;
+        text-align: center;
+    }
+
+    .btn.danger {
+        background-color: #F44336;
+        margin: 0 0 3rem 0;
+        color: var(--henko-shiro);
+    }
+
+    .btn.danger:hover {
+        background-color: #d32f2f;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Form Layout */
+    .form-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-column {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 900;
+        color: var(--henko-kurai-ao);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+
+    .form-control {
+        /* width: 100%; */
+        padding: 0.75rem;
+        border: 1px solid var(--henko-kurai-ao);
+        background-color: white;
+        color: var(--henko-kurai-ao);
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 0;
+    }
+
+    .form-control:focus {
+        outline: 1px solid var(--henko-mizu-iro);
+        outline-offset: 2px;
+    }
+
+    .member-form {
+        background-color: white;
+        border: 1px solid var(--henko-ao);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        grid-column: 1 / -1;
+    }
+
+    .member-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .file-section {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--henko-ao);
+    }
+
+    .file-link {
+        color: var(--henko-kurai-ao);
+        text-decoration: none;
+        font-weight: 900;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s ease;
+    }
+
+    .file-link:hover {
+        border-bottom-color: var(--henko-mizu-iro);
+    }
+
+    .file-none {
+        color: #666;
+        font-style: italic;
+    }
+
+    .submit-section {
+        grid-column: 1 / -1;
+        margin-top: 2rem;
+    }
+
+    /* Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+    }
+
+    .modal.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-dialog {
+        background-color: white;
+        border: 1px solid var(--henko-kurai-ao);
+        max-width: 500px;
+        width: 90%;
+    }
+
+    .modal-header {
+        background-color: var(--henko-kurai-ao);
+        color: white;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .modal-title {
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .modal-body {
+        padding: 2rem;
+        font-weight: 600;
+    }
+
+    .modal-footer {
+        padding: 1rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        background-color: var(--henko-shiro);
+    }
+
+    .modal-footer .btn {
+        margin: 0;
+        padding: 0.75rem 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+        .form-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .member-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .bigbox {
+            padding: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .member-form {
+            padding: 1rem;
+        }
+        
+        .file-section {
+            grid-template-columns: 1fr;
+        }
+        
+        .breadcrumb {
+            padding: 0.75rem;
+        }
+        
+        .breadcrumb-separator {
+            margin: 0 0.5rem;
+        }
+    }
+    .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--henko-kurai-ao);
+    color: var(--henko-shiro);
+    padding: 1rem 1.5rem;
+    border-radius: 5px;
+    z-index: 1000;
+    opacity: 0.95;
+    transition: opacity 0.3s ease-in-out;
+    }
+
+    .toast.hidden {
+        display: none;
+    }
+</style>
+
+<div class="container mt-4 bigbox">
+    <nav class="breadcrumb">
+        <a href="{{ url_for('admin_bp.home') }}" class="breadcrumb-link">Dashboard</a>
+        <span class="breadcrumb-separator">></span>
+        <a href="{{ url_for('admin_bp.regis_panel', jenjang=jenjang, lomba=lomba) }}" class="breadcrumb-link">Registrations</a>
+        <span class="breadcrumb-separator">></span>
+        <span class="breadcrumb-current">Edit Registration</span>
+    </nav>
+    <h1>Edit Registration</h1>
+    <div class="action-buttons">
+        <button class="btn">
+            <a href="{{ folder_zip_url }}" target="_blank" style="color: inherit;">Download Folder as Zip</a>
+        </button>
+        <button class="btn">
+            <a href="{{ url_for('admin_bp.update_status', user_id=user_id) }}" style="color: inherit;">Update Status</a>
+        </button>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="alert-info">
+                {% for category, message in messages %}
+                    <div class="{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    <form method="POST" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+        <div class="form-container">
+            <!-- Left Column -->
+            <div class="form-column">
+                {{ form.user_id.label(class="form-label", disabled=True) }}
+                {{ form.user_id(class="form-control", disabled=True) }}
+                {{ form.name.label(class="form-label") }}
+                {{ form.name(class="form-control") }}
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control") }}
+                {{ form.phone.label(class="form-label") }}
+                {{ form.phone(class="form-control") }}
+                {{ form.regis_info.school.label(class="form-label") }}
+                {{ form.regis_info.school(class="form-control") }}
+                {{ form.regis_info.teamname.label(class="form-label") }}
+                {{ form.regis_info.teamname(class="form-control") }}
+                {{ form.regis_info.rekening.label(class="form-label") }}
+                {{ form.regis_info.rekening(class="form-control") }}
+            </div>
+            <!-- Right Column -->
+            <div class="form-column">
+                {{ form.regis_info.status.label(class="form-label") }}
+                {{ form.regis_info.status(class="form-control", disabled=True) }}
+                {{ form.user_type.label(class="form-label") }}
+                {{ form.user_type(class="form-control", disabled=True) }}
+                {{ form.password.label(class="form-label", disabled=True) }}
+                {{ form.password(class="form-control", disabled=True) }}
+                {{ form.other_info.email_pelatih.label(class="form-label") }}
+                {{ form.other_info.email_pelatih(class="form-control") }}
+                {{ form.other_info.nama_pelatih.label(class="form-label") }}
+                {{ form.other_info.nama_pelatih(class="form-control") }}
+                {{ form.other_info.phone_pelatih.label(class="form-label") }}
+                {{ form.other_info.phone_pelatih(class="form-control") }}
+                {% if lomba == "cubing" %}
+                    {{ form.other_info.cube.label(class="form-label") }}
+                    {{ form.other_info.cube(class="form-control") }}
+                {% endif %}
+                
+                {{ form.regis_info.bank.label(class="form-label") }}
+                {{ form.regis_info.bank(class="form-control") }}
+            </div>
+        </div>
+        <div class="member-form">
+            <div class="form-group">
+                {{ form.regis_files.izin_sekolah.label(class="form-label") }}<br>
+                {% if form.regis_files.izin_sekolah.data %}
+                    <a href="{{ form.regis_files.izin_sekolah.data }}" target="_blank" class="file-link">Download</a>
+                {% else %}
+                    <span class="file-none">None</span>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.regis_files.pernyataan.label(class="form-label") }}<br>
+                {% if form.regis_files.pernyataan.data %}
+                    <a href="{{ form.regis_files.pernyataan.data }}" target="_blank" class="file-link">Download</a>
+                {% else %}
+                    <span class="file-none">None</span>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.regis_files.bukti_pembayaran.label(class="form-label") }}<br>
+                {% if form.regis_files.bukti_pembayaran.data %}
+                    <a href="{{ form.regis_files.bukti_pembayaran.data }}" target="_blank" class="file-link">Download</a>
+                {% else %}
+                    <span class="file-none">None</span>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.regis_files.kartu_pelajar.label(class="form-label") }}<br>
+                {% if form.regis_files.kartu_pelajar.data %}
+                    <a href="{{ form.regis_files.kartu_pelajar.data }}" target="_blank" class="file-link">Download</a>
+                {% else %}
+                    <span class="file-none">None</span>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.regis_files.selfie.label(class="form-label") }}<br>
+                {% if form.regis_files.selfie.data %}
+                    <a href="{{ form.regis_files.selfie.data }}" target="_blank" class="file-link">Download</a>
+                {% else %}
+                    <span class="file-none">None</span>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.regis_files.surat_keterangan.label(class="form-label") }}<br>
+                {% if form.regis_files.surat_keterangan.data %}
+                    <a href="{{ form.regis_files.surat_keterangan.data }}" target="_blank" class="file-link">Download</a>
+                {% else %}
+                    <span class="file-none">None</span>
+                {% endif %}
+            </div>
+        </div>
+        <!-- Members Section -->
+        {% for member_form in form.members %}
+            <div class="member-form">
+                <h4>Member {{ loop.index }}</h4>
+                <div class="member-grid">
+                    {% set fields_to_show = ['member_name', 'nisn', 'grade', 'gender', 'tempat_lahir', 'birth', 'email', 'phone', 'subkategori'] %}
+                    {% for fname in fields_to_show %}
+                        {% if fname in member_form.form._fields %}
+                            {{ member_form.form[fname].label(class="form-label") }}
+                            {{ member_form.form[fname](class="form-control") }}
+                        {% endif %}
+                    {% endfor %}
+                    {% if show_role_field %}
+                        {{ member_form.form.role.label(class="form-label") }}
+                        {{ member_form.form.role(class="form-control") }}
+                    {% endif %}
+                </div>
+
+                <div class="file-section">
+                    {% for field_name, field_type in anggota_fields.items() %}
+                        {% set lname = field_name.lower() %}
+                        {% if not (show_role_field and lname == 'role') %}
+                            {% if lname in member_form.form._fields %}
+                                <div class="form-group">
+                                    {{ member_form.form[lname].label(class="form-label") }}<br>
+                                    {% if field_type == "File" %}
+                                        {% if member_form.form[lname].data %}
+                                            {# Parse JSON if needed #}
+                                            {% set fdata = member_form.form[lname].data %}
+                                            {% if fdata.startswith('{') and fdata.endswith('}') %}
+                                                {% set fjson = fdata | tojson | safe %}
+                                                {% set fdict = fdata | from_json %}
+                                                <a href="{{ fdict.secure_url }}" target="_blank" class="file-link">
+                                                    {{ fdict.original_filename or lname|capitalize }}
+                                                </a>
+                                            {% else %}
+                                                <a href="{{ fdata }}" target="_blank" class="file-link">View <i class="ri-arrow-right-up-box-line"></i></a>
+                                            {% endif %}
+                                        {% else %}
+                                            <span class="file-none">None</span>
+                                        {% endif %}
+                                    {% else %}
+                                        {{ member_form.form[lname](class="form-control") }}
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <div class="member-form">
+                <h4>Member</h4>
+                <p>None</p>
+            </div>
+        {% endfor %}
+
+        <div class="submit-section mt-3">
+            <button type="submit" class="btn col">Submit</button>
+        </div>
+        <div class="submit-section mt-3">
+            <a href="{{ url_for('admin_bp.regis_panel', lomba=lomba, jenjang=jenjang) }}" class="btn col" style="background-color: var(--henko-ao);">Back</a>
+        </div>
+    </form>
+    <!-- Delete Button -->
+    <button type="button" class="btn col danger" onclick="showModal()">Delete</button>
+    <!-- Delete Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Deletion</h5>
+                <button type="button" class="close" onclick="hideModal()">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this registration? This action cannot be undone.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="hideModal()">Cancel</button>
+                <form method="POST" action="{{ url_for('admin_bp.delete_user', user_id=form.user_id.data) }}" style="display: inline;">
+                    {{ form.hidden_tag() }} 
+                    <button type="submit" class="btn danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="toast" class="toast hidden">
+    Changes detected. Don't forget to submit.
+</div>
+<script>
+    const form = document.querySelector("form");
+    const initialData = new FormData(form);
+    const toast = document.getElementById('toast');
+    let toastShown = false;
+    function checkForChanges() {
+        const currentData = new FormData(form);
+        for (let key of initialData.keys()) {
+            if (initialData.get(key) !== currentData.get(key)) {
+                if (!toastShown) {
+                    toast.classList.remove('hidden');
+                    toastShown = true;
+                }
+                return;
+            }
+        }
+        // If reverted back to original
+        if (toastShown) {
+            toast.classList.add('hidden');
+            toastShown = false;
+        }
+    }
+    
+    toast.addEventListener("click", () => {
+        toast.classList.add("hidden");
+        toastShown = false;
+    });
+    // Listen to any input changes
+    form.addEventListener("input", checkForChanges);
+    form.addEventListener("change", checkForChanges);
+    function showModal() {
+        document.getElementById('deleteModal').classList.add('show');
+    }
+    function hideModal() {
+        document.getElementById('deleteModal').classList.remove('show');
+    }
+    window.onclick = function(event) {
+        const modal = document.getElementById('deleteModal');
+        if (event.target === modal) {
+            hideModal();
+        }
+    }
+</script>
+
+{% endblock %}

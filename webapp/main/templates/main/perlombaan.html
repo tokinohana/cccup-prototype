@@ -1,0 +1,115 @@
+{% extends "main/base.html" %} {% block title %} Perlombaan | CC CUP 2024 {%
+endblock %} {% block head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('main_bp.static', filename='perlombaan.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="container">
+  <h1 class="page-title font-hieroglyphics">Daftar Perlombaan</h1>
+
+  <div class="filters">
+    <div>
+        <button onclick="filterCategory('All')" class="active">All</button>
+        <button onclick="filterCategory('SMA')">SMA</button>
+        <button onclick="filterCategory('SMP')">SMP</button>
+    </div>
+    <div class="search-container">
+      <input
+        type="text"
+        id="searchBar"
+        placeholder="Cari perlombaan..."
+        onkeyup="searchCompetitions()"
+      />
+    </div>
+  </div>
+
+  <div class="competition-grid" id="competitionGrid">
+    {% for comp in comps_list %}
+    <a
+      href="{{ comp['info_url'] }}"
+      class="competition__card card"
+      data-category="{{ comp['jenjang']|join(',') }}"
+    >
+      <img
+        src="{{ comp['icon'] }}"
+        alt="{{ comp['name'] }} icon"
+        class="competition__image"
+      />
+      <div class="competition__text">
+        <h2 class="competition__title font-hieroglyphics">
+          {{ comp['name'] }}
+        </h2>
+        <p class="competition__desc font-readable">
+          {% set jenjang = comp['jenjang'] %} {% if jenjang|length == 2 %} Untuk
+          jenjang <strong>{{ jenjang[0] }}</strong> dan
+          <strong>{{ jenjang[1] }}</strong> {% else %} Untuk jenjang
+          <strong>{{ jenjang[0] }}</strong> saja {% endif %}
+        </p>
+        <div class="duration-container">
+          {% if comp['dates'] %}
+            {% for jenjang in comp['jenjang'] %}
+              <div class="duration-group">
+                <h3 class="duration-level">{{ jenjang }}</h3>
+                {% for gender, date_info in comp['dates'].get(jenjang, {}).items() %}
+                  <div class="duration-item">
+                    <span class="duration-gender">
+                      {% if gender == 'M' %}Putra
+                      {% elif gender == 'F' %}Putri
+                      {% elif gender == 'U' %}Campuran
+                      {% else %}{{ gender }}
+                      {% endif %}
+                    </span>
+                    <span class="duration-date" title="{{ date_info.full }}">{{ date_info.short }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endfor %}
+          {% else %}
+            <div class="no-dates">
+              <p>Jadwal akan segera diumumkan</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+  // Filter by category
+  function filterCategory(category) {
+    let cards = document.querySelectorAll(".card");
+    let buttons = document.querySelectorAll(".filters button");
+
+    // update active button style
+    buttons.forEach((btn) => btn.classList.remove("active"));
+    event.target.classList.add("active");
+
+    cards.forEach((card) => {
+      let cardCats = card.dataset.category.split(",");
+      if (category === "All" || cardCats.includes(category)) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  }
+
+  // Search function
+  function searchCompetitions() {
+    let input = document.getElementById("searchBar").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach((card) => {
+      let title = card.querySelector("h2").innerText.toLowerCase();
+      if (title.includes(input)) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,200 @@
+{% extends "main/base.html" %}
+{% block title %}Peraturan Umum{% endblock %}
+{% block content %} 
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+    .sop-iframe {
+        width: 100%;
+        height: 900px;
+        border: 3px solid #c5934a;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        background: white;
+    }
+    .sop-button {
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        padding: 12px 30px;
+        background: #cd4e00;
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(205, 78, 0, 0.3);
+        border: 2px solid transparent;
+    }
+    .sop-button:hover {
+        background: #ffcb45;
+        color: #163272;
+        border-color: #c5934a;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 203, 69, 0.4);
+    }
+    
+    /* Enhanced styling */
+    .container {
+        max-width: 1200px;
+        margin: 5vh auto;
+        padding: 0 15px;
+    }
+    
+    .content {
+        padding: 40px 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,245,225,0.9) 100%);
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+        font-family: 'Inter', sans-serif;
+    }
+    
+    .content::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 8px;
+        background: linear-gradient(90deg, #cd4e00, #ffcb45, #c5934a);
+    }
+    
+    h1.font-hieroglyphics {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #163272;
+        font-size: 2.5rem;
+        position: relative;
+        padding-bottom: 15px;
+    }
+    
+    h1.font-hieroglyphics::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, #cd4e00, #ffcb45);
+        border-radius: 2px;
+    }
+    
+    h3 {
+        color: #163272;
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+    }
+    
+    ol {
+        padding-left: 25px;
+        margin-bottom: 30px;
+    }
+    
+    li {
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: #333;
+        position: relative;
+        padding-left: 10px;
+    }
+    
+    li::marker {
+        color: #cd4e00;
+        font-weight: bold;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .sop-iframe {
+            height: 600px;
+        }
+        
+        .content {
+            padding: 25px 15px;
+        }
+        
+        h1.font-hieroglyphics {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+    }
+    
+    /* Add some visual interest to the list items */
+    li {
+        background-color: rgba(255,255,255,0.7);
+        padding: 15px 20px;
+        border-radius: 8px;
+        border-left: 3px solid #c5934a;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+    
+    li:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        background-color: rgba(255,255,255,0.9);
+    }
+    
+    /* Add a subtle pattern to the background */
+    body {
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c5934a' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+</style>
+
+<div class="container">
+    <div class="content">
+        <h1 class="font-hieroglyphics">Tata Tertib CCCUP</h1>
+        <iframe 
+        class="sop-iframe"
+        src="https://docs.google.com/gview?url=https://komatsuben.github.io/tenkai/pdf/tatatertib.pdf&embedded=true&toolbar=0"
+        title="PERATURAN UMUM CCCUP">
+            <p>Browser Anda tidak mendukung iframe. 
+                <a href="https://komatsuben.github.io/tenkai/pdf/tatatertib.pdf" target="_blank">Klik di sini untuk membuka SOP</a>
+            </p>
+        </iframe> 
+        
+        <div style="margin-top: 10vh;">
+            <h1 class="font-hieroglyphics">Peraturan Umum CCCUP</h1>
+            <div>
+                <h3>
+                    Peserta CC CUP 2025 bukan merupakan pemain Profesional. Definisi pemain profesional menurut kami Panitia CC CUP 2025 adalah :
+                </h3>
+                <ol>
+                    <li>
+                        Pemain yang pernah terdaftar atau yang sedang terdaftar di sekolah binaan olahraga atau Pusat Pendidikan dan Latihan Pelajar (PPLP), Sekolah khusus Olahraga (SKO), Kelas Khusus Olahraga (KKO), Pusat Pendidikan dan Latihan Olahraga Pelajar Daerah (PPLOPD), Pusat Pendidikan dan Latihan Pelajar Daerah (PPLPD), Pembinaan Atlet Berbakat (PAB), Pusat Pelatihan Olahraga Pelajar (PPOP), Pekan Olahraga Pelajar Daerah (PPOPD), Sentra Olahraga, serta semua Program Pembinaan baik di bawah naungan pengurus Provinsi, Kabupaten/Kota maupun sejenisnya.
+                    </li>
+                    <li>
+                        Pemain yang pernah bermain dan/atau menjuarai dalam kompetisi di Indonesia, maupun di Luar Negeri seperti OLYMPIC, ASIAN GAMES, SEA GAMES, Pekan Olahraga Nasional (PON), Pekan Olahraga Pelajar Nasional (POPNAS), ASEAN School Games, Kejuaraan Nasional (KEJURNAS), Kejuaraan Provinsi (KEJURPROV), maupun Kejuaraan Daerah (KEJURDA) atau sejenisnya kecuali pada perlombaan bidang basket dibatasi hingga Pekan Olahraga Nasional (PON).
+                    </li>
+                    <li>
+                        Bukan peraih juara 1, 2, dan 3 pada O2SN Tingkat daerah Kabupaten, dan tidak pernah berpartisipasi dalam O2SN tingkat Provinsi dan nasional.
+                    </li>
+                    <li>
+                        Bukan peraih juara 1, 2, dan 3 pada FL3SN Tingkat daerah Kabupaten, dan tidak pernah berpartisipasi dalam FL3SN tingkat Provinsi dan nasional.
+                    </li>
+                    <li>
+                        Khusus lomba basket: Pemain yang pernah terdaftar atau yang sedang terdaftar di sekolah binaan olahraga atau Pusat Pendidikan dan Latihan Pelajar (PPLP), Sekolah khusus Olahraga (SKO), Kelas Khusus Olahraga (KKO), Pusat Pendidikan dan Latihan Olahraga Pelajar Daerah (PPLOPD), Pusat Pendidikan dan Latihan Pelajar Daerah (PPLPD), Pembinaan Atlet Berbakat (PAB), Pusat Pelatihan Olahraga Pelajar (PPOP), Pekan Olahraga Pelajar Daerah (PPOPD), Sentra Olahraga, serta semua Program Pembinaan baik di bawah naungan pengurus Provinsi, Kabupaten/Kota maupun sejenisnya.
+                    </li>
+                    <li>
+                        Khusus lomba basket: Pemain profesional didefinisikan sebagai pemain yang pernah bermain dan atau menjuarai dalam kompetisi di Indonesia, maupun di Luar Negeri seperti OLYMPIC, ASIAN GAMES, SEA GAMES, Pekan Olahraga Nasional (PON), Pekan Olahraga Pelajar Nasional (POPNAS), ASEAN School Games.
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
